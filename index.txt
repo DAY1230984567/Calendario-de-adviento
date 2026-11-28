@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario de Adviento</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --marco-negro: #121212;
+      --cajon-crema: #f2ece1;
+      --cajon-hover: #e8dfd0;
+      --dorado: #b88b4a;
+      --texto-oscuro: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #2b1216;
+      background-image: radial-gradient(circle at center, #3e1a20 0%, #18090c 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: var(--texto-oscuro);
+      margin: 0;
+      padding: 35px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: var(--cajon-crema);
+      letter-spacing: 4px;
+      text-align: center;
+      margin: 0 0 8px 0;
+      font-size: 2.1rem;
+    }
+
+    .subtitulo {
+      color: var(--dorado);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+    }
+
+    /* MARCO DEL CALENDARIO */
+    .marco-calendario {
+      background-color: var(--marco-negro);
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.75), inset 0 0 0 1px #2c2c2c;
+      max-width: 780px;
+      width: 100%;
+    }
+
+    /* CUADRÍCULA ASIMÉTRICA TIPO BENTO (25 CAJONES) */
+    .grid-bento {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-auto-rows: 105px;
+      grid-auto-flow: dense;
+      gap: 12px;
+    }
+
+    /* CAJONES ESTILO MADERA CLARA */
+    .cajon {
+      background-color: var(--cajon-crema);
+      border-radius: 3px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+      padding: 10px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Muesca superior de cada cajón */
+    .cajon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 7px;
+      background-color: var(--marco-negro);
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    .cajon:hover {
+      background-color: var(--cajon-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Proporciones asimétricas */
+    .alto-2 { grid-row: span 2; }
+    .ancho-2 { grid-column: span 2; }
+
+    .numero {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      line-height: 1;
+    }
+
+    .dorado {
+      color: var(--dorado);
+    }
+
+    .icono-deco {
+      font-size: 1.35rem;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    .texto-deco {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-top: 5px;
+      color: var(--texto-oscuro);
+    }
+
+    /* Estados de bloqueo y apertura */
+    .cajon.bloqueado {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .cajon.bloqueado:hover {
+      transform: none;
+      background-color: var(--cajon-crema);
+      box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .cajon.abierto {
+      box-shadow: inset 0 0 0 2px var(--dorado);
+    }
+
+    /* VENTANA EMERGENTE (MODAL) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 15px;
+    }
+
+    .modal-contenido {
+      background-color: var(--cajon-crema);
+      border: 2px solid var(--dorado);
+      border-radius: 6px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px 26px;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--texto-oscuro);
+      transition: color 0.2s;
+    }
+
+    .cerrar:hover {
+      color: var(--dorado);
+    }
+
+    .modal-titulo {
+      font-family: 'Cinzel', serif;
+      color: var(--texto-oscuro);
+      border-bottom: 1px solid var(--dorado);
+      padding-bottom: 12px;
+      margin: 0 0 20px 0;
+      font-size: 1.4rem;
+    }
+
+    .modal-cuerpo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--texto-oscuro);
+    }
+
+    /* ADAPTACIÓN A CELULAR */
+    @media (max-width: 600px) {
+      .grid-bento {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 90px;
+        gap: 8px;
+      }
+      .alto-2, .ancho-2 {
+        grid-row: span 1;
+        grid-column: span 1;
+      }
+      .numero {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ADVENT CALENDAR</h1>
+  <div class="subtitulo">25 días de recuerdos y sorpresas</div>
+
+  <div class="marco-calendario">
+    <div class="grid-bento" id="grid-calendario"></div>
+  </div>
+
+  <!-- Ventana emergente donde irá el contenido de cada día -->
+  <div class="modal" id="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModal()">&times;</span>
+      <h2 class="modal-titulo" id="modal-titulo">Día 1</h2>
+      <div class="modal-cuerpo" id="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // CONFIGURACIÓN DE CONTROL
+    // Cambia MODO_PRUEBA a 'false' cuando vayas a compartirlo
+    // =========================================================
+    const MODO_PRUEBA = true;
+
+    // Aquí guardaremos el contenido de cada día más adelante
+    const contenidoDias = {};
+
+    // Estructura visual de los 25 cajones inspirada en la imagen
+    const estructuraCajones = [
+      { dia: 1,  clase: 'alto-2',  icono: '🌲', dorado: false },
+      { dia: 2,  clase: '',        icono: '🌿', dorado: false },
+      { dia: 3,  clase: 'ancho-2', icono: '✨', dorado: false },
+      { dia: 4,  clase: 'alto-2',  icono: '⛄', dorado: false },
+      { dia: 5,  clase: 'alto-2',  icono: '❄️', dorado: true  },
+      { dia: 6,  clase: '',        icono: '',   dorado: false },
+      { dia: 7,  clase: 'alto-2',  icono: '⛪', dorado: false },
+      { dia: 8,  clase: 'alto-2',  icono: '🎅', dorado: false },
+      { dia: 9,  clase: '',        icono: '🧣', dorado: false },
+      { dia: 10, clase: 'ancho-2', icono: '🍬', dorado: false },
+      { dia: 11, clase: 'alto-2',  icono: '🦌', dorado: true  },
+      { dia: 12, clase: 'ancho-2', texto: 'Merry Christmas', dorado: false },
+      { dia: 13, clase: '',        icono: '❄️', dorado: true  },
+      { dia: 14, clase: '',        icono: '🎁', dorado: false },
+      { dia: 15, clase: '',        icono: '🔔', dorado: false },
+      { dia: 16, clase: '',        icono: '🧤', dorado: false },
+      { dia: 17, clase: 'alto-2',  icono: '🎄', dorado: false },
+      { dia: 18, clase: 'ancho-2', icono: '🌿', dorado: false },
+      { dia: 19, clase: '',        icono: '⭐', dorado: false },
+      { dia: 20, clase: '',        icono: '🧦', dorado: false },
+      { dia: 21, clase: 'ancho-2', icono: '❄️', dorado: true  },
+      { dia: 22, clase: '',        icono: '',   dorado: false },
+      { dia: 23, clase: '',        icono: '🍪', dorado: false },
+      { dia: 24, clase: 'alto-2',  icono: '🔮', dorado: false },
+      { dia: 25, clase: 'ancho-2', icono: '🦌', dorado: true  }
+    ];
+
+    const grid = document.getElementById('grid-calendario');
+    const modal = document.getElementById('modal');
+    const hoy = new Date();
+
+    // Renderizar los 25 cajones
+    estructuraCajones.forEach(item => {
+      const cajon = document.createElement('div');
+      cajon.className = `cajon ${item.clase}`.trim();
+
+      const claseNumero = item.dorado ? 'numero dorado' : 'numero';
+      let contenidoInterno = `<span class="${claseNumero}">${item.dia}</span>`;
+
+      if (item.icono) {
+        contenidoInterno += `<span class="icono-deco">${item.icono}</span>`;
+      }
+      if (item.texto) {
+        contenidoInterno += `<span class="texto-deco">${item.texto}</span>`;
+      }
+
+      cajon.innerHTML = contenidoInterno;
+
+      // Verificar si la fecha actual permite abrir el cajón (Diciembre = mes 11)
+      const desbloqueado = MODO_PRUEBA || (hoy.getMonth() === 11 && hoy.getDate() >= item.dia);
+
+      if (!desbloqueado) {
+        cajon.classList.add('bloqueado');
+        cajon.onclick = () => {
+          alert(`Este cajón se desbloqueará el ${item.dia} de diciembre ✨`);
+        };
+      } else {
+        cajon.onclick = () => abrirCajon(item.dia, cajon);
+      }
+
+      grid.appendChild(cajon);
+    });
+
+    function abrirCajon(dia, elemento) {
+      elemento.classList.add('abierto');
+      const data = contenidoDias[dia];
+
+      document.getElementById('modal-titulo').innerText = data?.titulo || `Día ${dia} de Diciembre`;
+      document.getElementById('modal-cuerpo').innerHTML = data?.html || `<p>Espacio listo para la sorpresa del día ${dia}.</p>`;
+
+      modal.style.display = 'flex';
+    }
+
+    function cerrarModal() {
+      modal.style.display = 'none';
+    }
+
+    // Cerrar al hacer clic fuera de la tarjeta
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        cerrarModal();
+      }
+    };
+  </script>
+</body>
+</html>
