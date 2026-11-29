@@ -293,6 +293,106 @@
       }
       grid.appendChild(cajon);
     });
+    function renderSopaDia2(cuerpo) {
+      const matriz = [
+        ['C','A','M','A','C','H','O','P','L','Z','Q','W'],
+        ['V','E','L','A','S','C','O','R','E','N','I','S'],
+        ['E','N','T','Y','U','I','O','I','P','A','S','A'],
+        ['D','F','G','H','J','K','L','N','Z','X','C','N'],
+        ['V','B','N','M','Q','W','E','S','R','T','Y','C'],
+        ['D','A','Y','A','N','A','U','I','O','P','A','H'],
+        ['S','D','F','G','H','J','K','L','Z','X','C','E'],
+        ['V','B','G','O','M','E','Z','N','M','Q','W','Z'],
+        ['E','R','T','Y','U','I','O','P','E','P','E','A'],
+        ['S','D','F','Y','O','H','A','N','G','H','J','K'],
+        ['L','Z','X','C','V','B','N','M','Q','W','E','R'],
+        ['T','Y','U','I','O','P','D','A','V','I','D','A']
+      ];
+      const objetivos = ['ENIS','DAYANA','YOHAN','DAVID','PEPE','PRINS','CAMACHO','GOMEZ','VELASCO','SANCHEZ'];
+      let encontradas = new Set();
+      let seleccion = [];
+
+      cuerpo.innerHTML = `
+        <p style="font-family:'Playfair Display', serif; font-size:1.05rem; color:#1a1a1a; margin-top:0;">
+          Hoy toca buscar lo más importante de este calendario: <strong>nosotros</strong>. Encuentra nuestros nombres, apellidos y apodos escondidos en el tablero para desbloquear tu segunda letra.
+        </p>
+        <div style="display:inline-block; background:#4f7a0f; color:#e5c158; padding:6px 16px; border-radius:20px; font-family:'Cinzel', serif; font-size:0.9rem; margin-bottom:14px; border:1px solid #b88b4a;">
+          Palabras encontradas: <span id="sopa2-contador">0</span> / 10
+        </div>
+        <div id="sopa2-grid" style="display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; max-width:420px; margin:0 auto; background:#121212; padding:6px; border-radius:6px; user-select:none;"></div>
+        <p style="font-size:0.8rem; color:#666; margin-top:8px;">Toca las letras en orden (de inicio a fin de cada palabra)</p>
+        <div id="sopa2-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:18px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif;">
+          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0;"><strong>¡Reto superado, mi vida!</strong> Encontraste todas las piezas que forman quienes somos. Guarda muy bien tu recompensa de hoy:</p>
+          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
+            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
+            <strong style="font-size:2.4rem; letter-spacing:3px;">O</strong>
+          </div>
+          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Te amo! Nos vemos mañana en el Día 3.</p>
+        </div>
+      `;
+
+      const gridEl = document.getElementById('sopa2-grid');
+
+      matriz.forEach((fila, r) => {
+        fila.forEach((letra, c) => {
+          const btn = document.createElement('div');
+          btn.innerText = letra;
+          btn.dataset.r = r;
+          btn.dataset.c = c;
+          btn.style.cssText = 'aspect-ratio:1/1; background:#f2ece1; color:#1a1a1a; font-family:Montserrat,sans-serif; font-weight:600; font-size:0.9rem; display:flex; align-items:center; justify-content:center; border-radius:3px; cursor:pointer; transition:all 0.15s;';
+          
+          btn.onclick = () => {
+            if (btn.dataset.fija === 'true') return;
+            const idx = seleccion.indexOf(btn);
+            if (idx > -1) {
+              seleccion.splice(idx, 1);
+              btn.style.background = '#f2ece1';
+              btn.style.color = '#1a1a1a';
+            } else {
+              seleccion.push(btn);
+              btn.style.background = '#e5c158';
+              btn.style.color = '#121212';
+            }
+            verificar();
+          };
+          gridEl.appendChild(btn);
+        });
+      });
+
+      function verificar() {
+        const palabraFormada = seleccion.map(b => b.innerText).join('');
+        const palabraInvertida = palabraFormada.split('').reverse().join('');
+        const match = objetivos.find(o => !encontradas.has(o) && (o === palabraFormada || o === palabraInvertida));
+
+        if (match && esLineaRecta(seleccion)) {
+          encontradas.add(match);
+          seleccion.forEach(b => {
+            b.dataset.fija = 'true';
+            b.style.background = '#4f7a0f';
+            b.style.color = '#e5c158';
+            b.style.boxShadow = 'inset 0 0 0 1px #e5c158';
+          });
+          seleccion = [];
+          document.getElementById('sopa2-contador').innerText = encontradas.size;
+
+          if (encontradas.size === 10) {
+            document.getElementById('sopa2-exito').style.display = 'block';
+          }
+        }
+      }
+
+      function esLineaRecta(lista) {
+        if (lista.length < 2) return true;
+        const dr = Math.sign(lista.dataset.r - lista.dataset.r);
+        const dc = Math.sign(lista.dataset.c - lista.dataset.c);
+        for (let i = 1; i < lista.length; i++) {
+          if (lista[i].dataset.r - lista[i-1].dataset.r !== dr || lista[i].dataset.c - lista[i-1].dataset.c !== dc) {
+            return false;
+          }
+        }
+        return true;
+      }
+    }
 
     function cerrarModal() { modal.style.display = 'none'; }
     window.onclick = e => { if (e.target === modal) cerrarModal(); };
