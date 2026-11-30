@@ -284,26 +284,25 @@
         cajon.classList.add('bloqueado');
         cajon.onclick = () => alert('Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
       } else {
-        cajon.onclick = () => {cajon.classList.add('abierto');
+        cajon.onclick = () => {
+          cajon.classList.add('abierto');
           const d = contenidoDias[item.dia];
-                    document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
+          document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
           const cuerpo = document.getElementById('modal-cuerpo');
-     if (d && d.tipo === 'sopa2') {
+          if (d && d.tipo === 'sopa2') {
             renderSopaDia2(cuerpo);
           } else if (d && d.tipo === 'trivia3') {
             renderTriviaDia3(cuerpo);
           } else {
             cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
           }
-
-          }
-
           modal.style.display = 'flex';
         };
       }
       grid.appendChild(cajon);
     });
-        function renderSopaDia2(cuerpo) {
+
+    function renderSopaDia2(cuerpo) {
       const matriz = [
         ['C','A','M','A','C','H','O','P','L','M','Q','W'],
         ['V','E','L','A','S','C','O','R','E','N','I','S'],
@@ -319,7 +318,6 @@
         ['T','Y','U','I','O','P','D','A','V','I','D','A']
       ];
 
-      // Coordenadas exactas de cada palabra para que sea 100% infalible
       const soluciones = {
         'CAMACHO': ['0-0','0-1','0-2','0-3','0-4','0-5','0-6'],
         'VELASCO': ['1-0','1-1','1-2','1-3','1-4','1-5','1-6'],
@@ -328,7 +326,7 @@
         'SANCHEZ': ['1-11','2-11','3-11','4-11','5-11','6-11','7-11'],
         'DAYANA':  ['5-0','5-1','5-2','5-3','5-4','5-5'],
         'GOMEZ':   ['7-2','7-3','7-4','7-5','7-6'],
-        'PEPE':      ['8-7','8-8','8-9','8-10'],
+        'PEPE':    ['8-7','8-8','8-9','8-10'],
         'YOHAN':   ['9-3','9-4','9-5','9-6','9-7'],
         'DAVID':   ['11-6','11-7','11-8','11-9','11-10']
       };
@@ -414,20 +412,11 @@
         }
       }
     }
+
     function renderTriviaDia3(cuerpo) {
       const preguntas = [
         {
           q: '1. Empecemos por lo básico para no fallar... ¿Cuándo es mi cumpleaños?',
-          opciones: ['a) 10 de abril', 'b) 10 de mayo', 'c) 10 de marzo', 'd) 12 de marzo'],
-          correcta: 2
-        },
-        {
-          q: '2. Si tuviera que elegir un color que simplemente me encanta, ¿cuál es mi color favorito?',
-          opciones: ['a) Azul cielo', 'b) Cian', 'c) Verde menta', 'd) Turquesa'],
-          correcta: 1
-        },
-        {
-          q: '3. Ojo, pregunta trampa: una cosa es mi color favorito y otra muy distinta el que más me gusta usar. ¿Cuál es mi color favorito para vestir?',
           opciones: ['a) Negro', 'b) Beige', 'c) Azul oscuro', 'd) Café'],
           correcta: 3
         },
@@ -517,8 +506,6 @@
       mostrarPregunta();
     }
 
-        
-        
     function cerrarModal() { modal.style.display = 'none'; }
     window.onclick = e => { if (e.target === modal) cerrarModal(); };
   </script>
