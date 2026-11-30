@@ -216,8 +216,11 @@
 2: {
         titulo: 'Día 2 · Sopa de Letras',
         tipo: 'sopa2'
+      },
+3: {
+        titulo: 'Día 3 · ¿Qué tanto me conoces?',
+        tipo: 'trivia3'
       }
-    };
     const siluetas = {
       arbol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2L5 11h4l-5 8h16l-5-8h4L12 2zM12 19v3"/></svg>',
       estrella: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
@@ -282,10 +285,14 @@
           const d = contenidoDias[item.dia];
                     document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
           const cuerpo = document.getElementById('modal-cuerpo');
-          if (d && d.tipo === 'sopa2') {
+     if (d && d.tipo === 'sopa2') {
             renderSopaDia2(cuerpo);
+          } else if (d && d.tipo === 'trivia3') {
+            renderTriviaDia3(cuerpo);
           } else {
             cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
+          }
+
           }
 
           modal.style.display = 'flex';
@@ -403,6 +410,108 @@
           }
         }
       }
+    }
+    function renderTriviaDia3(cuerpo) {
+      const preguntas = [
+        {
+          q: '1. Empecemos por lo básico para no fallar... ¿Cuándo es mi cumpleaños?',
+          opciones: ['a) 10 de abril', 'b) 10 de mayo', 'c) 10 de marzo', 'd) 12 de marzo'],
+          correcta: 2
+        },
+        {
+          q: '2. Si tuviera que elegir un color que simplemente me encanta, ¿cuál es mi color favorito?',
+          opciones: ['a) Azul cielo', 'b) Cian', 'c) Verde menta', 'd) Turquesa'],
+          correcta: 1
+        },
+        {
+          q: '3. Ojo, pregunta trampa: una cosa es mi color favorito y otra muy distinta el que más me gusta usar. ¿Cuál es mi color favorito para vestir?',
+          opciones: ['a) Negro', 'b) Beige', 'c) Azul oscuro', 'd) Café'],
+          correcta: 3
+        },
+        {
+          q: '4. Imagina que tengo mucha hambre y puedo pedir lo que sea. ¿Cuál es mi comida favorita?',
+          opciones: ['a) Bandeja paisa', 'b) Caldo de costilla', 'c) Ajiaco', 'd) Sancocho'],
+          correcta: 1
+        },
+        {
+          q: '5. Y para cerrar con algo dulce... ¿Cuál es mi postre favorito?',
+          opciones: ['a) Torta de chocolate', 'b) Helado de vainilla', 'c) Arroz con leche', 'd) Cualquier cosa que tenga azúcar'],
+          correcta: 3
+        }
+      ];
+
+      let actual = 0;
+
+      function mostrarPregunta() {
+        const p = preguntas[actual];
+        cuerpo.innerHTML = `
+          <p style="font-family:'Playfair Display', serif; font-size:1rem; color:#1a1a1a; margin-top:0;">
+            Hoy toca poner a prueba tu memoria, mi vida. Responde estas 5 preguntas sobre mí. Si aciertas todas (o si te doy una segunda oportunidad por ser tú), desbloquearás la tercera letra del calendario.
+          </p>
+          <div style="display:inline-block; background:#4f7a0f; color:#e5c158; padding:5px 15px; border-radius:20px; font-family:'Cinzel', serif; font-size:0.85rem; margin-bottom:16px; border:1px solid #b88b4a;">
+            Pregunta ${actual + 1} de 5
+          </div>
+          <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; text-align:left; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+            <p style="font-family:'Playfair Display', serif; font-size:1.1rem; font-weight:700; color:#1a1a1a; margin-top:0; margin-bottom:16px;">
+              ${p.q}
+            </p>
+            <div id="trivia3-opciones" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        `;
+
+        const contOpciones = document.getElementById('trivia3-opciones');
+        p.opciones.forEach((textoOp, idx) => {
+          const btn = document.createElement('button');
+          btn.innerText = textoOp;
+          btn.style.cssText = 'width:100%; text-align:left; padding:12px 16px; background:#f2ece1; color:#1a1a1a; border:1px solid #b88b4a; border-radius:5px; font-family:Montserrat,sans-serif; font-size:0.95rem; font-weight:500; cursor:pointer; transition:all 0.2s;';
+          btn.onmouseover = () => { btn.style.background = '#e5c158'; btn.style.color = '#121212'; };
+          btn.onmouseout = () => { btn.style.background = '#f2ece1'; btn.style.color = '#1a1a1a'; };
+          btn.onclick = () => responder(idx);
+          contOpciones.appendChild(btn);
+        });
+      }
+
+      function responder(indiceElegido) {
+        if (indiceElegido === preguntas[actual].correcta) {
+          actual++;
+          if (actual < preguntas.length) {
+            mostrarPregunta();
+          } else {
+            mostrarExito();
+          }
+        } else {
+          cuerpo.innerHTML = `
+            <div style="background:#fffdf9; padding:24px; border-left:3px solid #a93226; text-align:center; font-family:'Playfair Display', serif;">
+              <p style="font-size:1.25rem; font-weight:700; color:#a93226; margin-top:0;">¡Ups! Esa no era 😅</p>
+              <p style="font-size:1.05rem; color:#1a1a1a;">Como eres tú, te doy una segunda oportunidad... pero tienes que volver a empezar desde la primera pregunta.</p>
+              <button id="btn-reintentar3" style="margin-top:12px; padding:12px 24px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Cinzel', serif; font-size:0.95rem; cursor:pointer; letter-spacing:1px;">
+                Volver a intentar
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-reintentar3').onclick = () => {
+            actual = 0;
+            mostrarPregunta();
+          };
+        }
+      }
+
+      function mostrarExito() {
+        cuerpo.innerHTML = `
+          <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center;">
+            <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
+              <strong>¡Prueba superada!</strong> Me queda claro que sí me prestas atención (o al menos tuviste muy buena puntería hoy). Aquí tienes tu recompensa del día:
+            </p>
+            <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:16px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
+              <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
+              <strong style="font-size:2.4rem; letter-spacing:3px;">M</strong>
+            </div>
+            <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Guárdala bien! Te amo muchísimo, nos vemos mañana en el Día 4.</p>
+          </div>
+        `;
+      }
+
+      mostrarPregunta();
     }
 
         
