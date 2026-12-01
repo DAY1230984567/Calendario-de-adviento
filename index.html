@@ -248,7 +248,11 @@
           cajon.classList.add('abierto');
           const d = contenidoDias[item.dia];
           document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
-          document.getElementById('modal-cuerpo').innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
+  
+          const cuerpo = document.getElementById('modal-cuerpo');
+          if (d && d.iniciar) d.iniciar(cuerpo);
+          else cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
+       
           modal.style.display = 'flex';
         };
       }
