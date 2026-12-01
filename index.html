@@ -1,273 +1,27 @@
-< !DOCTYPE html >
-  <
-  html lang = "es" >
-  <
-  head >
-  <
-  meta charset = "UTF-8" >
-  <
-  meta name = "viewport"
-content = "width=device-width, initial-scale=1.0" >
-  <
-  title > Calendario de Adviento < /title> <
-  link href = "https://googleapis.com"
-rel = "stylesheet" >
-  <
-  style >
-  : root {
-    --marco: #121212;
-      --verde: # 4 f7a0f;
-    --verde - hover: #5c8d12;
-      --dorado: # e5c158;
-    --dorado - oscuro: #b88b4a;
-    --crema: #f2ece1;
-  }
-  *{
-    box - sizing: border - box;
-  }
-body {
-  background: radial - gradient(circle at center, #3e1a20 0%, # 18090 c 100 % );
-  font - family: 'Montserrat',
-  sans - serif;
-  margin: 0;
-  padding: 35 px 15 px;
-  display: flex;
-  flex - direction: column;
-  align - items: center;
-  min - height: 100 vh;
-}
-h1 {
-  font - family: 'Cinzel', serif;
-  color: var (--crema);
-  letter - spacing: 4 px;
-  margin: 0 0 8 px 0;
-  font - size: 2.1 rem;
-  text - align: center;
-}
-.subtitulo {
-  color: var (--dorado);
-  font - family: 'Playfair Display',
-  serif;
-  font - style: italic;
-  margin - bottom: 28 px;
-  font - size: 1.1 rem;
-}
-.marco - calendario {
-    background - color: var (--marco);
-    padding: 20 px;
-    border - radius: 6 px;
-    box - shadow: 0 25 px 55 px rgba(0, 0, 0, 0.75), inset 0 0 0 1 px #2c2c2c;
-      max-width: 820px;
-      width: 100%;
-    }
-    .grid-bento {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      grid-template-rows: repeat(7, 112px);
-      grid-auto-flow: dense;
-      gap: 12px;
-    }
-    .cajon {
-      background-color: var(--verde);
-      border-radius: 4px;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.25s, background-color 0.25s, box-shadow 0.25s;
-      box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.22);
-      padding: 12px;
-      overflow: hidden;
-      user-select: none;
-    }
-    .cajon::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 30px; height: 7px;
-      background-color: var(--marco);
-      border-bottom-left-radius: 6px;
-      border-bottom-right-radius: 6px;
-      z-index: 3;
-    }
-    .cajon:hover {
-      background-color: var(--verde-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-    }
-    .alto-2 { grid-row: span 2; }
-    .ancho-2 { grid-column: span 2; }
-    .numero {
-      position: absolute;
-      bottom: 6px; right: 12px;
-      font-family: 'Playfair Display', serif;
-      font-size: 3.1rem;
-      font-weight: 700;
-      color: var(--dorado);
-      line-height: 0.9;
-      z-index: 2;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    }
-    .silueta-deco {
-      position: absolute;
-      top: 14px; left: 12px;
-      width: 58px; height: 58px;
-      color: var(--dorado);
-      opacity: 0.78;
-      z-index: 1;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-    .alto-2 .silueta-deco { width: 82px; height: 82px; top: 22px; left: 16px; }
-    .ancho-2 .silueta-deco { width: 72px; height: 72px; top: 16px; left: 20px; }
-    .cajon:hover .silueta-deco { opacity: 1; transform: scale(1.05); }
-    .texto-deco {
-      position: absolute;
-      top: 22px; left: 16px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--dorado);
-      opacity: 0.9;
-    }
-    .cajon.bloqueado { opacity: 0.52; cursor: not-allowed; }
-    .cajon.bloqueado:hover { transform: none; background-color: var(--verde); }
-    .cajon.abierto { box-shadow: inset 0 0 0 2px var(--dorado); }
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background-color: rgba(10, 10, 10, 0.85);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 15px;
-    }
-    .modal-contenido {
-      background-color: var(--crema);
-      border: 2px solid var(--dorado-oscuro);
-      border-radius: 6px;
-      max-width: 520px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 32px 26px;
-      position: relative;
-      text-align: center;
-    }
-    .cerrar {
-      position: absolute;
-      top: 10px; right: 16px;
-      font-size: 1.8rem;
-      cursor: pointer;
-      color: # 1 a1a1a;
-  }
-  .modal - titulo {
-    font - family: 'Cinzel', serif;
-    border - bottom: 1 px solid
-    var (--dorado - oscuro);
-    padding - bottom: 12 px;
-    margin: 0 0 20 px 0;
-  }
-@media(max - width: 600 px) {
-    .grid - bento {
-        grid - template - columns: repeat(3, 1 fr);
-        grid - template - rows: auto;
-        grid - auto - rows: 96 px;
-        gap: 8 px;
-      }
-      .alto - 2, .ancho - 2 {
-        grid - row: span 1;
-        grid - column: span 1;
-      }
-      .numero {
-        font - size: 2.3 rem;
-        bottom: 5 px;
-        right: 8 px;
-      }
-      .silueta - deco, .alto - 2 .silueta - deco, .ancho - 2 .silueta - deco {
-        width: 44 px;height: 44 px;top: 10 px;left: 8 px;
-      }
-  } <
-  /style> <
-  /head> <
-  body >
+  <script>
+    const MODO_PRUEBA = true;
 
-  <
-  h1 > ADVENT CALENDAR < /h1> <
-  div class = "subtitulo" > 25 días de recuerdos y sorpresas < /div>
-
-  <
-  div class = "marco-calendario" >
-  <
-  div class = "grid-bento"
-id = "grid-calendario" > < /div> <
-  /div>
-
-  <
-  div class = "modal"
-id = "modal" >
-  <
-  div class = "modal-contenido" >
-  <
-  span class = "cerrar"
-onclick = "cerrarModal()" > & times; < /span> <
-h2 class = "modal-titulo"
-id = "modal-titulo" > Día 1 < /h2> <
-  div id = "modal-cuerpo" > < /div> <
-  /div> <
-  /div>
-
-  <
-  script >
-  const MODO_PRUEBA = true;
-
-const contenidoDias = {
-  1: {
-    titulo: 'Día 1 · Carta e Instrucciones',
-    html: `
-          <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; text-align:left; font-family:'Playfair Display', serif; font-size:1.05rem; line-height:1.65; color:#1a1a1a; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-            <p style="margin-top:0; font-style:italic; font-size:1.15rem;">Vida:</p>
-            <p>Hace tres días se me ocurrió la grandiosa idea de complicarme la existencia para hacerte algo bonito. La verdad es que, en cuanto empecé a armarlo, más me gustaba la idea y más ganas tenía de terminarlo para dártelo.</p>
-            <p>Como no voy a poder estar presente en la mayoría de estos días, quise crear este calendario para que tengas un pedacito de mí contigo y me sientas un poco más cerca cada mañana. Además, aproveché para ponerte a prueba y ver qué tanto me conoces en algunos de los retos que vienen. Todo esto tiene un solo propósito: <strong>recordarte cada día lo mucho que te amo.</strong></p>
-            <div style="background:#f2ece1; padding:15px 18px; border-radius:6px; margin:18px 0; border:1px solid #d5cbb8; font-family:'Montserrat', sans-serif; font-size:0.92rem;">
-              <p style="margin:0 0 10px 0; font-weight:600; color:#4f7a0f; text-transform:uppercase; letter-spacing:1px;">¿Cómo funciona este juego? (Las Reglas)</p>
-              <ol style="margin:0; padding-left:18px; line-height:1.55;">
-                <li style="margin-bottom:6px;"><strong>Un día a la vez:</strong> Solo puedes abrir o resolver la actividad correspondiente a la fecha de hoy. ¡Prohibido hacer trampa y adelantarse!</li>
-                <li style="margin-bottom:6px;"><strong>Supera el reto:</strong> Cada día te encontrarás con un juego diferente (sopas de letras, crucigramas, puzles, preguntas sobre nosotros o cartas).</li>
-                <li style="margin-bottom:6px;"><strong>Colecciona las letras:</strong> Al completar cada día, desbloquearás una letra secreta. Guárdala muy bien o ve anotándola en un lugar seguro.</li>
-                <li><strong>El gran final (Día 25):</strong> Las letras saldrán en desorden. El 25 de diciembre tendrás que unir todas las piezas y ordenar las letras para descubrir la frase secreta. Cuando la tengas, úsala para desbloquear tu sorpresa final.</li>
-              </ol>
-            </div>
-            <p>Y por haber leído hasta aquí con detalle ya te ganaste tu primera pista</p>
-            <div style="background:#4f7a0f; color:#e5c158; text-align:center; padding:14px; border-radius:6px; margin:18px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-              <span style="font-size:0.95rem; letter-spacing:1px; display:block; color:#f2ece1;">Tú letra de hoy es la :</span>
-              <strong style="font-size:2.4rem; letter-spacing:3px;">T</strong>
-            </div>
-            <p style="margin-bottom:4px; text-align:center; font-style:italic;">Te amo muchísimo</p>
-            <p style="margin-top:0; margin-bottom:0; text-align:center; font-style:italic;">Nos vemos en el día 2!</p>
-          </div>
-        `
-  },
-  2: {
-    titulo: 'Día 2 · Sopa de Letras',
-    tipo: 'sopa2'
-  },
-  3: {
-    titulo: 'Día 3 · ¿Qué tanto me conoces?',
-    tipo: 'trivia3'
-  },
-  4: {
-    titulo: 'Día 4 · Adivina la Canción Oculta',
-    tipo: 'cancion4'
-  },
-  5: {
-        titulo: 'Día 5 · Puzle de Nuestro Recuerdo',
-        tipo: 'puzzle5'
+    const contenidoDias = {
+      1: {
+        titulo: 'Día 1 · Carta e Instrucciones',
+        html: '<div style="background:#fffdf9;padding:22px;border-left:3px solid #b88b4a;text-align:left;font-family:\'Playfair Display\',serif;font-size:1.05rem;line-height:1.65;color:#1a1a1a"><p style="margin-top:0;font-style:italic;font-size:1.15rem">Vida:</p><p>Hace tres días se me ocurrió la grandiosa idea de complicarme la existencia para hacerte algo bonito. La verdad es que, en cuanto empecé a armarlo, más me gustaba la idea y más ganas tenía de terminarlo para dártelo.</p><p>Como no voy a poder estar presente en la mayoría de estos días, quise crear este calendario para que tengas un pedacito de mí contigo y me sientas un poco más cerca cada mañana. Además, aproveché para ponerte a prueba y ver qué tanto me conoces en algunos de los retos que vienen. Todo esto tiene un solo propósito: <strong>recordarte cada día lo mucho que te amo.</strong></p><div style="background:#f2ece1;padding:15px 18px;border-radius:6px;margin:18px 0;border:1px solid #d5cbb8;font-family:\'Montserrat\',sans-serif;font-size:0.92rem"><p style="margin:0 0 10px 0;font-weight:600;color:#4f7a0f;text-transform:uppercase;letter-spacing:1px">¿Cómo funciona este juego? (Las Reglas)</p><ol style="margin:0;padding-left:18px;line-height:1.55"><li style="margin-bottom:6px"><strong>Un día a la vez:</strong> Solo puedes abrir o resolver la actividad correspondiente a la fecha de hoy. ¡Prohibido hacer trampa y adelantarse!</li><li style="margin-bottom:6px"><strong>Supera el reto:</strong> Cada día te encontrarás con un juego diferente (sopas de letras, crucigramas, puzles, preguntas sobre nosotros o cartas).</li><li style="margin-bottom:6px"><strong>Colecciona las letras:</strong> Al completar cada día, desbloquearás una letra secreta. Guárdala muy bien o ve anotándola en un lugar seguro.</li><li><strong>El gran final (Día 25):</strong> Las letras saldrán en desorden. El 25 de diciembre tendrás que unir todas las piezas y ordenar las letras para descubrir la frase secreta. Cuando la tengas, úsala para desbloquear tu sorpresa final.</li></ol></div><p>Y por haber leído hasta aquí con detalle ya te ganaste tu primera pista</p><div style="background:#4f7a0f;color:#e5c158;text-align:center;padding:14px;border-radius:6px;margin:18px 0;border:1px solid #e5c158;font-family:\'Cinzel\',serif"><span style="font-size:0.95rem;display:block;color:#f2ece1">Tú letra de hoy es la :</span><strong style="font-size:2.4rem;letter-spacing:3px">T</strong></div><p style="margin-bottom:4px;text-align:center;font-style:italic">Te amo muchísimo</p><p style="margin-top:0;margin-bottom:0;text-align:center;font-style:italic">Nos vemos en el día 2!</p></div>'
       },
-      6: {
-        titulo: 'Día 6 · Crucigrama "Nuestros Códigos"',
-        tipo: 'crucigrama6'
-      }
+      2: { titulo: 'Día 2 · Sopa de Letras', tipo: 'sopa2' },
+      3: { titulo: 'Día 3 · ¿Qué tanto me conoces?', tipo: 'trivia3' },
+      4: { titulo: 'Día 4 · Adivina la Canción Oculta', tipo: 'cancion4' },
+      5: { titulo: 'Día 5 · Puzle de Nuestro Recuerdo', tipo: 'puzzle5' },
+      6: { titulo: 'Día 6 · Crucigrama "Nuestros Códigos"', tipo: 'crucigrama6' },
+      7: { titulo: 'Día 7 · Rompecabezas Especial', tipo: 'puzzle7' },
+      8: { titulo: 'Día 8 · Misión Fotográfica del Día', tipo: 'mision8' },
+      9: {
+        titulo: 'Día 9 · Tres Canciones Que Eres Tú',
+        html: '<div style="background:#fffdf9;padding:22px;border-left:3px solid #b88b4a;font-family:\'Playfair Display\',serif;text-align:center"><p style="font-size:1.05rem;color:#1a1a1a;margin-top:0;line-height:1.6">¡Buenos días, mi vida! Hoy no te traje ningún juego complicado ni acertijo que resolver. Hoy simplemente quiero regalarte tres canciones un poco variadas entre sí, pero que tienen algo en común: <strong>cada vez que suenan, me recuerdan a ti por algún motivo.</strong></p><p style="font-size:0.98rem;color:#4f7a0f;font-weight:600;margin-bottom:16px">No te voy a decir cuáles son todavía; dale clic a cada frase para descubrirlas y escúchalas pensando en mí:</p><div style="display:flex;flex-direction:column;gap:12px;margin:18px 0"><a href="https://youtu.be" target="_blank" style="display:block;padding:14px 16px;background:#f2ece1;color:#1a1a1a;text-decoration:none;border-radius:6px;border:1px solid #b88b4a;font-family:\'Montserrat\',sans-serif;font-size:0.92rem;font-weight:600">🎵 Una viejita pero que obvio me recuerda a ti</a><a href="https://youtu.be" target="_blank" style="display:block;padding:14px 16px;background:#f2ece1;color:#1a1a1a;text-decoration:none;border-radius:6px;border:1px solid #b88b4a;font-family:\'Montserrat\',sans-serif;font-size:0.92rem;font-weight:600">🎵 Esta con la que siempre te me vienes a la mente</a><a href="https://youtu.be" target="_blank" style="display:block;padding:14px 16px;background:#f2ece1;color:#1a1a1a;text-decoration:none;border-radius:6px;border:1px solid #b88b4a;font-family:\'Montserrat\',sans-serif;font-size:0.92rem;font-weight:600">🎵 Una muy tú...</a></div><p style="font-size:1rem;color:#1a1a1a;margin-top:16px">Por escucharlas y dejarme acompañarte un ratito hoy con música, ya tienes ganada tu novena pieza del misterio:</p><div style="background:#4f7a0f;color:#e5c158;padding:14px;border-radius:6px;margin:14px 0;border:1px solid #e5c158;font-family:\'Cinzel\',serif"><span style="font-size:0.95rem;display:block;color:#f2ece1">Tu letra de hoy es:</span><strong style="font-size:2.4rem;letter-spacing:3px">G</strong></div><p style="margin-bottom:0;font-style:italic;font-size:1.05rem">Guárdala muy bien junto a las anteriores. ¡Te amo muchísimo, nos vemos mañana en el Día 10!</p></div>'
+      },
+      10: {
+        titulo: 'Día 10 · 10 Días Contigo a la Distancia',
+        html: '<div style="background:#fffdf9;padding:22px;border-left:3px solid #b88b4a;text-align:left;font-family:\'Playfair Display\',serif;font-size:1.05rem;line-height:1.65;color:#1a1a1a"><p style="margin-top:0;font-style:italic;font-size:1.15rem">Vida:</p><p>Hoy llegamos al día 10 de esto que me inventé para sentirme cerquita de ti. Y aunque los días pasen y a veces la distancia o la rutina no nos dejen vernos tanto como quisiéramos, quería hacer una pausa en los juegos para decirte algo que según yo no te he dicho lo suficiente.</p><p>Gracias por ser tú, por tu forma de ser, por cada recuerdo que hemos ido construyendo y por hacer que cualquier momento a tu lado valga la pena. Armar cada detallito de este calendario me ha hecho darme cuenta aún más de lo mucho que te quiero y te amo, de lo afortunada que soy de tenerte en mi vida.</p><p>Ya vamos casi a mitad de camino hacia el día 25. Espero que hasta hoy te hayas divertido, que te hayas acordado de nosotros con cada prueba y que me hayas sentido un poquito más contigo.</p><p>Por llegar hasta aquí y porque te amo, hoy no hay reto: la décima pieza del misterio es toda tuya.</p><div style="background:#4f7a0f;color:#e5c158;text-align:center;padding:14px;border-radius:6px;margin:18px 0;border:1px solid #e5c158;font-family:\'Cinzel\',serif"><span style="font-size:0.95rem;display:block;color:#f2ece1">Tu letra de hoy es:</span><strong style="font-size:2.4rem;letter-spacing:3px">E</strong></div><p style="margin-bottom:0;text-align:center;font-style:italic">Guárdala muy bien. Te amo con todo mi corazón. ¡Nos vemos mañana en el Día 11!</p></div>'
+      },
+      11: { titulo: 'Día 11 · El Camino Hacia Ti', tipo: 'laberinto11' }
     };
 
     const siluetas = {
@@ -286,589 +40,372 @@ const contenidoDias = {
     };
 
     const estructura = [
-      { dia: 1, clase: 'alto-2', s: 'arbol' },
-      { dia: 2, clase: '', s: 'hoja' },
-      { dia: 3, clase: 'ancho-2', s: 'estrella' },
-      { dia: 4, clase: 'alto-2', s: 'esfera' },
-      { dia: 5, clase: 'alto-2', s: 'copo' },
-      { dia: 6, clase: '', s: '' },
-      { dia: 7, clase: 'alto-2', s: 'campana' },
-      { dia: 8, clase: 'alto-2', s: 'luna' },
-      { dia: 9, clase: '', s: 'bota' },
-      { dia: 10, clase: 'ancho-2', s: 'baston' },
-      { dia: 11, clase: 'alto-2', s: 'corona' },
-      { dia: 12, clase: 'ancho-2', t: 'Merry Christmas' },
-      { dia: 13, clase: '', s: 'copo' },
-      { dia: 14, clase: '', s: 'regalo' },
-      { dia: 15, clase: '', s: 'campana' },
-      { dia: 16, clase: '', s: 'hoja' },
-      { dia: 17, clase: '', s: 'arbol' },
-      { dia: 18, clase: 'ancho-2', s: 'corona' },
-      { dia: 19, clase: '', s: 'estrella' },
-      { dia: 20, clase: '', s: 'bota' },
-      { dia: 21, clase: '', s: 'copo' },
-      { dia: 22, clase: '', s: '' },
-      { dia: 23, clase: '', s: 'esfera' },
-      { dia: 24, clase: '', s: 'regalo' },
-      { dia: 25, clase: '', s: 'corazon' }
-    ];
+{ dia: 1, clase: 'alto-2', s: 'arbol' }, { dia: 2, clase: '', s: 'hoja' }, { dia: 3, clase: 'ancho-2', s: 'estrella' },
+{ dia: 4, clase: 'alto-2', s: 'esfera' }, { dia: 5, clase: 'alto-2', s: 'copo' }, { dia: 6, clase: '', s: '' },
+{ dia: 7, clase: 'alto-2', s: 'campana' }, { dia: 8, clase: 'alto-2', s: 'luna' }, { dia: 9, clase: '', s: 'bota' },
+{ dia: 10, clase: 'ancho-2', s: 'baston' }, { dia: 11, clase: 'alto-2', s: 'corona' }, { dia: 12, clase: 'ancho-2', t: 'Merry Christmas' },
+{ dia: 13, clase: '', s: 'copo' }, { dia: 14, clase: '', s: 'regalo' }, { dia: 15, clase: '', s: 'campana' },
+{ dia: 16, clase: '', s: 'hoja' }, { dia: 17, clase: '', s: 'arbol' }, { dia: 18, clase: 'ancho-2', s: 'corona' },
+{ dia: 19, clase: '', s: 'estrella' }, { dia: 20, clase: '', s: 'bota' }, { dia: 21, clase: '', s: 'copo' },
+{ dia: 22, clase: '', s: '' }, { dia: 23, clase: '', s: 'esfera' }, { dia: 24, clase: '', s: 'regalo' },
+{ dia: 25, clase: '', s: 'corazon' }
+];
+const grid = document.getElementById('grid-calendario');
+const modal = document.getElementById('modal');
+const hoy = new Date();
+estructura.forEach(item => {
+const cajon = document.createElement('div');
+cajon.className = 'cajon ' + item.clase;
+let html = '' + item.dia + '';
+if (item.s && siluetas[item.s]) html += '' + siluetas[item.s] + '';
+if (item.t) html += '' + item.t + '';
+cajon.innerHTML = html;
+const ok = MODO_PRUEBA || (hoy.getMonth() === 11 && hoy.getDate() >= item.dia);
+if (!ok) {
+cajon.classList.add('bloqueado');
+cajon.onclick = () => alert('Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
+} else {
+cajon.onclick = () => {
+cajon.classList.add('abierto');
+const d = contenidoDias[item.dia];
+document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
+const cuerpo = document.getElementById('modal-cuerpo');
+if (d && d.tipo === 'sopa2') renderSopaDia2(cuerpo);
+else if (d && d.tipo === 'trivia3') renderTriviaDia3(cuerpo);
+else if (d && d.tipo === 'cancion4') renderCancionDia4(cuerpo);
+else if (d && d.tipo === 'puzzle5') renderPuzzleDia5(cuerpo);
+else if (d && d.tipo === 'crucigrama6') renderCrucigramaDia6(cuerpo);
+else if (d && d.tipo === 'puzzle7') renderPuzzleDia7(cuerpo);
+else if (d && d.tipo === 'mision8') renderMisionDia8(cuerpo);
+else if (d && d.tipo === 'laberinto11') renderLaberintoDia11(cuerpo);
+else cuerpo.innerHTML = d ? d.html : 'Espacio listo para la sorpresa del día ' + item.dia + '.';
+modal.style.display = 'flex';
+};
+}
+grid.appendChild(cajon);
+});
+function crearTarjetaLetra(letra, textoAntes, textoDespues) {
+return '' + textoAntes + 'Tu letra de hoy es:' + letra + '' + textoDespues + '';
+}
+function renderSopaDia2(cuerpo) {
+const matriz = [
+['C','A','M','A','C','H','O','P','L','M','Q','W'],
+['V','E','L','A','S','C','O','R','E','N','I','S'],
+['M','N','T','Y','B','L','O','I','P','R','K','A'],
+['D','F','G','H','J','K','L','N','Z','X','C','N'],
+['V','B','N','M','Q','W','E','S','R','T','Y','C'],
+['D','A','Y','A','N','A','U','I','O','P','A','H'],
+['S','D','F','G','H','J','K','L','Z','X','C','E'],
+['V','B','G','O','M','E','Z','N','M','Q','W','Z'],
+['E','R','T','Y','U','I','O','P','E','P','E','A'],
+['S','D','F','Y','O','H','A','N','G','H','J','K'],
+['L','Z','X','C','V','B','N','M','Q','W','E','R'],
+['T','Y','U','I','O','P','D','A','V','I','D','A']
+];
+const soluciones = {
+'CAMACHO': ['0-0','0-1','0-2','0-3','0-4','0-5','0-6'],
+'VELASCO': ['1-0','1-1','1-2','1-3','1-4','1-5','1-6'],
+'ENIS': ['1-8','1-9','1-10','1-11'],
+'PRINS': ['0-7','1-7','2-7','3-7','4-7'],
+'SANCHEZ': ['1-11','2-11','3-11','4-11','5-11','6-11','7-11'],
+'DAYANA': ['5-0','5-1','5-2','5-3','5-4','5-5'],
+'GOMEZ': ['7-2','7-3','7-4','7-5','7-6'],
+'PEPE': ['8-7','8-8','8-9','8-10'],
+'YOHAN': ['9-3','9-4','9-5','9-6','9-7'],
+'DAVID': ['11-6','11-7','11-8','11-9','11-10']
+};
+let encontradas = new Set();
+let seleccion = [];
+cuerpo.innerHTML = 'Hoy toca buscar lo más importante de este calendario: nosotros. Encuentra nuestros nombres, apellidos y apodos escondidos en el tablero para desbloquear tu segunda letra.Palabras encontradas: 0 / 10Toca todas las letras de una palabra para marcarla' + crearTarjetaLetra('O', '¡Reto superado, mi vida! Encontraste todas las piezas que forman quienes somos. Guarda muy bien tu recompensa de hoy:', '¡Te amo! Nos vemos mañana en el Día 3.') + '';
+const gridEl = document.getElementById('sopa2-grid');
+matriz.forEach((fila, r) => {
+fila.forEach((letra, c) => {
+const btn = document.createElement('div');
+btn.innerText = letra;
+btn.dataset.pos = r + '-' + c;
+btn.style.cssText = 'aspect-ratio:1/1;background:#f2ece1;color:#1a1a1a;font-family:Montserrat,sans-serif;font-weight:600;font-size:0.9rem;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer';
+btn.onclick = () => {
+const idx = seleccion.indexOf(btn);
+if (idx > -1) {
+seleccion.splice(idx, 1);
+btn.style.background = btn.dataset.fija === 'true' ? '#4f7a0f' : '#f2ece1';
+btn.style.color = btn.dataset.fija === 'true' ? '#e5c158' : '#1a1a1a';
+} else {
+seleccion.push(btn);
+btn.style.background = '#e5c158';
+btn.style.color = '#121212';
+}
+const coordsSel = seleccion.map(b => b.dataset.pos).sort().join(',');
+for (const [palabra, coords] of Object.entries(soluciones)) {
+if (!encontradas.has(palabra) && coordsSel === coords.slice().sort().join(',')) {
+encontradas.add(palabra);
+seleccion.forEach(b => { b.dataset.fija = 'true'; b.style.background = '#4f7a0f'; b.style.color = '#e5c158'; b.style.boxShadow = 'inset 0 0 0 1px #e5c158'; });
+seleccion = [];
+document.getElementById('sopa2-contador').innerText = encontradas.size;
+if (encontradas.size === 10) {
+const ex = document.getElementById('sopa2-exito');
+ex.style.display = 'block';
+ex.scrollIntoView({ behavior: 'smooth' });
+}
+break;
+}
+}
+};
+gridEl.appendChild(btn);
+});
+});
+}
+function renderTriviaDia3(cuerpo) {
+const preguntas = [
+{ q: '1. Empecemos por lo básico para no fallar... ¿Cuándo es mi cumpleaños?', opciones: ['a) 10 de abril', 'b) 10 de mayo', 'c) 10 de marzo', 'd) 12 de marzo'], correcta: 2 },
+{ q: '2. Si tuviera que elegir un color que simplemente me encanta, ¿cuál es mi color favorito?', opciones: ['a) Azul cielo', 'b) Cian', 'c) Verde menta', 'd) Turquesa'], correcta: 1 },
+{ q: '3. Ojo, pregunta trampa: una cosa es mi color favorito y otra muy distinta el que más me gusta usar. ¿Cuál es mi color favorito para vestir?', opciones: ['a) Negro', 'b) Beige', 'c) Azul oscuro', 'd) Café'], correcta: 3 },
+{ q: '4. Imagina que tengo mucha hambre y puedo pedir lo que sea. ¿Cuál es mi comida favorita?', opciones: ['a) Bandeja paisa', 'b) Caldo de costilla', 'c) Ajiaco', 'd) Sancocho'], correcta: 1 },
+{ q: '5. Y para cerrar con algo dulce... ¿Cuál es mi postre favorito?', opciones: ['a) Torta de chocolate', 'b) Helado de vainilla', 'c) Arroz con leche', 'd) Cualquier cosa que tenga azúcar'], correcta: 3 }
+];
+let actual = 0;
+function mostrar() {
+const p = preguntas[actual];
+cuerpo.innerHTML = 'Hoy toca poner a prueba tu memoria, mi vida. Responde estas 5 preguntas sobre mí. Si aciertas todas (o si te doy una segunda oportunidad por ser tú), desbloquearás la tercera letra del calendario.Pregunta ' + (actual + 1) + ' de 5' + p.q + '';
+const cont = document.getElementById('trivia3-op');
+p.opciones.forEach((txt, idx) => {
+const btn = document.createElement('button');
+btn.innerText = txt;
+btn.style.cssText = 'width:100%;text-align:left;padding:12px 16px;background:#f2ece1;color:#1a1a1a;border:1px solid #b88b4a;border-radius:5px;font-family:Montserrat,sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer';
+btn.onclick = () => {
+if (idx === p.correcta) {
+actual++;
+if (actual < preguntas.length) mostrar();
+else cuerpo.innerHTML = crearTarjetaLetra('M', '¡Prueba superada! Me queda claro que sí me prestas atención (o al menos tuviste muy buena puntería hoy). Aquí tienes tu recompensa del día:', '¡Guárdala bien! Te amo muchísimo, nos vemos mañana en el Día 4.');
+} else {
+cuerpo.innerHTML = '¡Ups! Esa no era 😅Como eres tú, te doy una segunda oportunidad... pero tienes que volver a empezar desde la primera pregunta.Volver a intentar';
+document.getElementById('btn-re3').onclick = () => { actual = 0; mostrar(); };
+}
+};
+cont.appendChild(btn);
+});
+}
+mostrar();
+}
+function renderCancionDia4(cuerpo) {
+cuerpo.innerHTML = 'Hoy el reto es musical, mi vida. Hay una canción que conoces muy bien y que sé que te gusta y a mí igual. Para ganar tu letra de hoy, tienes que adivinar cuál es usando esta pista:Pista (Emojis)🦋💛📖✍️☕¿Ya sabes cuál es? ¡Dime el nombre de la canción para desbloquear tu premio!Adivinar canción¡Casi, mi vida! Mira bien los emojis e inténtalo de nuevo 🦋' + crearTarjetaLetra('A', '¡Exacto, mi vida! Es 'Mariposas Amarillas'. Porque contigo la soledad ya se fue y el mundo se nos queda corto para todo lo que quiero vivir a tu lado.
 
-    const grid = document.getElementById('grid-calendario');
-    const modal = document.getElementById('modal');
-    const hoy = new Date();
+▶ Escúchala en YouTube (Nasa Histoires y Maca & Gero)
 
-    estructura.forEach(item => {
-      const cajon = document.createElement('div');
-      cajon.className = 'cajon ' + item.clase;
-      let html = '<span class="numero">' + item.dia + '</span>';
-      if (item.s && siluetas[item.s]) html += '<div class="silueta-deco">' + siluetas[item.s] + '</div>';
-      if (item.t) html += '<span class="texto-deco">' + item.t + '</span>';
-      cajon.innerHTML = html;
-
-      const ok = MODO_PRUEBA || (hoy.getMonth() === 11 && hoy.getDate() >= item.dia);
-      if (!ok) {
-        cajon.classList.add('bloqueado');
-        cajon.onclick = () => alert('Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
-      } else {
-        cajon.onclick = () => {
-          cajon.classList.add('abierto');
-          const d = contenidoDias[item.dia];
-          document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
-          const cuerpo = document.getElementById('modal-cuerpo');
-          if (d && d.tipo === 'sopa2') {
-            renderSopaDia2(cuerpo);
-          } else if (d && d.tipo === 'trivia3') {
-            renderTriviaDia3(cuerpo);
-          } else if (d && d.tipo === 'cancion4') {
-            renderCancionDia4(cuerpo);
-          } else if (d && d.tipo === 'puzzle5') {
-            renderPuzzleDia5(cuerpo);
-          } else if (d && d.tipo === 'crucigrama6') {
-            renderCrucigramaDia6(cuerpo);
-          } else {
-            cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
-          }
-          modal.style.display = 'flex';
-        };
-      }
-      grid.appendChild(cajon);
-    });
-
-    function renderSopaDia2(cuerpo) {
-      const matriz = new Array(
-        new Array('C','A','M','A','C','H','O','P','L','M','Q','W'),
-        new Array('V','E','L','A','S','C','O','R','E','N','I','S'),
-        new Array('M','N','T','Y','B','L','O','I','P','R','K','A'),
-        new Array('D','F','G','H','J','K','L','N','Z','X','C','N'),
-        new Array('V','B','N','M','Q','W','E','S','R','T','Y','C'),
-        new Array('D','A','Y','A','N','A','U','I','O','P','A','H'),
-        new Array('S','D','F','G','H','J','K','L','Z','X','C','E'),
-        new Array('V','B','G','O','M','E','Z','N','M','Q','W','Z'),
-        new Array('E','R','T','Y','U','I','O','P','E','P','E','A'),
-        new Array('S','D','F','Y','O','H','A','N','G','H','J','K'),
-        new Array('L','Z','X','C','V','B','N','M','Q','W','E','R'),
-        new Array('T','Y','U','I','O','P','D','A','V','I','D','A')
-      );
-
-      const soluciones = {
-        'CAMACHO': new Array('0-0','0-1','0-2','0-3','0-4','0-5','0-6'),
-        'VELASCO': new Array('1-0','1-1','1-2','1-3','1-4','1-5','1-6'),
-        'ENIS':    new Array('1-8','1-9','1-10','1-11'),
-        'PRINS':   new Array('0-7','1-7','2-7','3-7','4-7'),
-        'SANCHEZ': new Array('1-11','2-11','3-11','4-11','5-11','6-11','7-11'),
-        'DAYANA':  new Array('5-0','5-1','5-2','5-3','5-4','5-5'),
-        'GOMEZ':   new Array('7-2','7-3','7-4','7-5','7-6'),
-        'PEPE':    new Array('8-7','8-8','8-9','8-10'),
-        'YOHAN':   new Array('9-3','9-4','9-5','9-6','9-7'),
-        'DAVID':   new Array('11-6','11-7','11-8','11-9','11-10')
-      };
-
-      let encontradas = new Set();
-      let seleccion = new Array();
-
-      cuerpo.innerHTML = `
-        <p style="font-family:'Playfair Display', serif; font-size:1.05rem; color:#1a1a1a; margin-top:0;">
-          Hoy toca buscar lo más importante de este calendario: <strong>nosotros</strong>. Encuentra nuestros nombres, apellidos y apodos escondidos en el tablero para desbloquear tu segunda letra.
-        </p>
-        <div style="display:inline-block; background:#4f7a0f; color:#e5c158; padding:6px 16px; border-radius:20px; font-family:'Cinzel', serif; font-size:0.9rem; margin-bottom:14px; border:1px solid #b88b4a;">
-          Palabras encontradas: <span id="sopa2-contador">0</span> / 10
-        </div>
-        <div id="sopa2-grid" style="display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; max-width:420px; margin:0 auto; background:#121212; padding:6px; border-radius:6px; user-select:none;"></div>
-        <p style="font-size:0.8rem; color:#666; margin-top:8px;">Toca todas las letras de una palabra para marcarla</p>
-        <div id="sopa2-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:18px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif;">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0;"><strong>¡Reto superado, mi vida!</strong> Encontraste todas las piezas que forman quienes somos. Guarda muy bien tu recompensa de hoy:</p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">O</strong>
-          </div>
-          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Te amo! Nos vemos mañana en el Día 3.</p>
-        </div>
-      `;
-
-      const gridEl = document.getElementById('sopa2-grid');
-
-      matriz.forEach((fila, r) => {
-        fila.forEach((letra, c) => {
-          const btn = document.createElement('div');
-          btn.innerText = letra;
-          btn.dataset.pos = r + '-' + c;
-          btn.style.cssText = 'aspect-ratio:1/1; background:#f2ece1; color:#1a1a1a; font-family:Montserrat,sans-serif; font-weight:600; font-size:0.9rem; display:flex; align-items:center; justify-content:center; border-radius:3px; cursor:pointer; transition:all 0.15s;';
-          
-          btn.onclick = () => {
-            const idx = seleccion.indexOf(btn);
-            if (idx > -1) {
-              seleccion.splice(idx, 1);
-              if (btn.dataset.fija === 'true') {
-                btn.style.background = '#4f7a0f';
-                btn.style.color = '#e5c158';
-              } else {
-          btn.style.cssText = 'width:100%; text-align:left; padding:12px 16px; background:#f2ece1; color:#1a1a1a; border:1px solid #b88b4a; border-radius:5px; font-family:Montserrat,sans-serif; font-size:0.95rem; font-weight:500; cursor:pointer; transition:all 0.2s;';
-          btn.onmouseover = () => { btn.style.background = '#e5c158'; btn.style.color = '#121212'; };
-          btn.onmouseout = () => { btn.style.background = '#f2ece1'; btn.style.color = '#1a1a1a'; };
-          btn.onclick = () => responder(idx);
-          contOpciones.appendChild(btn);
-        });
-      }
-
-      function responder(indiceElegido) {
-        if (indiceElegido === preguntas[actual].correcta) {
-          actual++;
-          if (actual < preguntas.length) {
-            mostrarPregunta();
-          } else {
-            mostrarExito();
-          }
-        } else {
-          cuerpo.innerHTML = `
-            <div style="background:#fffdf9; padding:24px; border-left:3px solid #a93226; text-align:center; font-family:'Playfair Display', serif;">
-              <p style="font-size:1.25rem; font-weight:700; color:#a93226; margin-top:0;">¡Ups! Esa no era 😅</p>
-              <p style="font-size:1.05rem; color:#1a1a1a;">Como eres tú, te doy una segunda oportunidad... pero tienes que volver a empezar desde la primera pregunta.</p>
-              <button id="btn-reintentar3" style="margin-top:12px; padding:12px 24px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Cinzel', serif; font-size:0.95rem; cursor:pointer; letter-spacing:1px;">
-                Volver a intentar
-              </button>
-            </div>
-          `;
-          document.getElementById('btn-reintentar3').onclick = () => {
-            actual = 0;
-            mostrarPregunta();
-          };
-        }
-      }
-
-      function mostrarExito() {
-        cuerpo.innerHTML = `
-          <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center;">
-            <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-              <strong>¡Prueba superada!</strong> Me queda claro que sí me prestas atención (o al menos tuviste muy buena puntería hoy). Aquí tienes tu recompensa del día:
-            </p>
-            <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:16px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-              <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-              <strong style="font-size:2.4rem; letter-spacing:3px;">M</strong>
-            </div>
-            <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Guárdala bien! Te amo muchísimo, nos vemos mañana en el Día 4.</p>
-          </div>
-        `;
-      }
-
-      mostrarPregunta();
-    }
-
-    function renderCancionDia4(cuerpo) {
-      cuerpo.innerHTML = `
-        <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            Hoy el reto es musical, mi vida. Hay una canción que conoces muy bien y que sé que te gusta y a mí igual. Para ganar tu letra de hoy, tienes que adivinar cuál es usando esta pista:
-          </p>
-          
-          <div style="background:#f2ece1; padding:16px; border-radius:8px; margin:16px 0; border:1px solid #d5cbb8;">
-            <span style="display:block; font-family:'Cinzel', serif; font-size:0.85rem; color:#4f7a0f; margin-bottom:6px; letter-spacing:1px;">Pista (Emojis)</span>
-            <span style="font-size:2.2rem; letter-spacing:6px;">🦋💛📖✍️☕</span>
-          </div>
-
-          <p style="font-size:1rem; font-weight:600; color:#1a1a1a; margin-bottom:12px;">
-            ¿Ya sabes cuál es? ¡Dime el nombre de la canción para desbloquear tu premio!
-          </p>
-
-          <div id="cancion4-form" style="display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto;">
-            <input type="text" id="cancion4-input" placeholder="Escribe el nombre de la canción..." style="padding:12px 14px; border:1px solid #b88b4a; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.95rem; text-align:center; outline:none; background:#fff;">
-            <button id="cancion4-btn" style="padding:12px 20px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Cinzel', serif; font-size:0.95rem; cursor:pointer; letter-spacing:1px;">
-              Adivinar canción
-            </button>
-          </div>
-
-          <p id="cancion4-error" style="display:none; color:#a93226; font-size:0.95rem; margin-top:12px; font-weight:600;">
-            ¡Casi, mi vida! Mira bien los emojis e inténtalo de nuevo 🦋
-          </p>
-        </div>
-
-        <div id="cancion4-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            <strong>¡Exacto, mi vida! Es 'Mariposas Amarillas'.</strong> Porque contigo la soledad ya se fue y el mundo se nos queda corto para todo lo que quiero vivir a tu lado.
-          </p>
-          <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
-            Aquí tienes la canción para que la escuches hoy pensando en mí:
-          </p>
-          <a href="https://youtube.com" target="_blank" style="display:inline-block; padding:11px 18px; background:#121212; color:#e5c158; text-decoration:none; border-radius:6px; border:1px solid #b88b4a; font-family:'Montserrat', sans-serif; font-size:0.9rem; font-weight:600; margin-bottom:16px;">
-            ▶ Escúchala en YouTube (Nasa Histoires y Maca & Gero)
-          </a>
-          <p style="font-size:1rem; color:#1a1a1a; margin-top:0;">
-            Y por haber adivinado tan rápido, aquí tienes tu cuarta pieza del rompecabezas final:
-          </p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">A</strong>
-          </div>
-          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Te amo! Nos vemos mañana en el Día 5.</p>
-        </div>
-      `;
-
-      const input = document.getElementById('cancion4-input');
-      const btn = document.getElementById('cancion4-btn');
-      const errorMsg = document.getElementById('cancion4-error');
-      const exitoBox = document.getElementById('cancion4-exito');
-      const formBox = document.getElementById('cancion4-form');
-
-      function comprobarCancion() {
-        const respuesta = input.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (respuesta === 'mariposas amarillas') {
-          errorMsg.style.display = 'none';
-          formBox.style.display = 'none';
-          exitoBox.style.display = 'block';
-          exitoBox.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          errorMsg.style.display = 'block';
-        }
-      }
-
-      btn.onclick = comprobarCancion;
-      input.onkeypress = (e) => {
-        if (e.key === 'Enter') comprobarCancion();
-      };
-    }
-
-    function renderPuzzleDia5(cuerpo) {
-      const urlImagen = 'foto5.jpeg';
-      const tamano = 94;
-      let estado = new Array(1, 2, 0, 4, 5, 3, 7, 8, 6);
-      let resuelto = false;
-
-      cuerpo.innerHTML = `
-        <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            ¡Buenos días, mi vida! Hoy te traje un reto visual para calentar un poco la mente. Desliza las piezas hasta ordenar por completo la imagen escondida (formato 3x3).
-          </p>
-          <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-            Tómate tu tiempo, ten paciencia y cuando logres armarla, desbloquearás tu siguiente pieza del misterio. ¡Mucho éxito!
-          </p>
-
-          <div id="puzzle5-tablero" style="display:grid; grid-template-columns:repeat(3, ${tamano}px); grid-template-rows:repeat(3, ${tamano}px); gap:3px; width:fit-content; margin:0 auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a; user-select:none;"></div>
-          <p style="font-size:0.8rem; color:#666; margin-top:8px; margin-bottom:0;">Toca una pieza junto al cuadro oscuro para deslizarla</p>
-        </div>
-
-        <div id="puzzle5-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            <strong>¡Lo lograste!</strong> Sabía que ningún desorden te iba a ganar.
-          </p>
-          <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
-            Aquí tienes tu quinta recompensa del calendario:
-          </p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">E</strong>
-            <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Guárdala bien! Te amo muchísimo, nos vemos mañana en el Día 4.</p>
-          </div>
-        `;
-      }
-
-      mostrarPregunta();
-    }
-
-    function renderCancionDia4(cuerpo) {
-      cuerpo.innerHTML = `
-        <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            Hoy el reto es musical, mi vida. Hay una canción que conoces muy bien y que sé que te gusta y a mí igual. Para ganar tu letra de hoy, tienes que adivinar cuál es usando esta pista:
-          </p>
-          
-          <div style="background:#f2ece1; padding:16px; border-radius:8px; margin:16px 0; border:1px solid #d5cbb8;">
-            <span style="display:block; font-family:'Cinzel', serif; font-size:0.85rem; color:#4f7a0f; margin-bottom:6px; letter-spacing:1px;">Pista (Emojis)</span>
-            <span style="font-size:2.2rem; letter-spacing:6px;">🦋💛📖✍️☕</span>
-          </div>
-
-          <p style="font-size:1rem; font-weight:600; color:#1a1a1a; margin-bottom:12px;">
-            ¿Ya sabes cuál es? ¡Dime el nombre de la canción para desbloquear tu premio!
-          </p>
-
-          <div id="cancion4-form" style="display:flex; flex-direction:column; gap:10px; max-width:340px; margin:0 auto;">
-            <input type="text" id="cancion4-input" placeholder="Escribe el nombre de la canción..." style="padding:12px 14px; border:1px solid #b88b4a; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.95rem; text-align:center; outline:none; background:#fff;">
-            <button id="cancion4-btn" style="padding:12px 20px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Cinzel', serif; font-size:0.95rem; cursor:pointer; letter-spacing:1px;">
-              Adivinar canción
-            </button>
-          </div>
-
-          <p id="cancion4-error" style="display:none; color:#a93226; font-size:0.95rem; margin-top:12px; font-weight:600;">
-            ¡Casi, mi vida! Mira bien los emojis e inténtalo de nuevo 🦋
-          </p>
-        </div>
-
-        <div id="cancion4-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            <strong>¡Exacto, mi vida! Es 'Mariposas Amarillas'.</strong> Porque contigo la soledad ya se fue y el mundo se nos queda corto para todo lo que quiero vivir a tu lado.
-          </p>
-          <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
-            Aquí tienes la canción para que la escuches hoy pensando en mí:
-          </p>
-          <a href="https://youtube.com" target="_blank" style="display:inline-block; padding:11px 18px; background:#121212; color:#e5c158; text-decoration:none; border-radius:6px; border:1px solid #b88b4a; font-family:'Montserrat', sans-serif; font-size:0.9rem; font-weight:600; margin-bottom:16px;">
-            ▶ Escúchala en YouTube (Nasa Histoires y Maca & Gero)
-          </a>
-          <p style="font-size:1rem; color:#1a1a1a; margin-top:0;">
-            Y por haber adivinado tan rápido, aquí tienes tu cuarta pieza del rompecabezas final:
-          </p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">A</strong>
-          </div>
-          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">¡Te amo! Nos vemos mañana en el Día 5.</p>
-        </div>
-      `;
-
-      const input = document.getElementById('cancion4-input');
-      const btn = document.getElementById('cancion4-btn');
-      const errorMsg = document.getElementById('cancion4-error');
-      const exitoBox = document.getElementById('cancion4-exito');
-      const formBox = document.getElementById('cancion4-form');
-
-      function comprobarCancion() {
-        const respuesta = input.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (respuesta === 'mariposas amarillas') {
-          errorMsg.style.display = 'none';
-          formBox.style.display = 'none';
-          exitoBox.style.display = 'block';
-          exitoBox.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          errorMsg.style.display = 'block';
-        }
-      }
-
-      btn.onclick = comprobarCancion;
-      input.onkeypress = (e) => {
-        if (e.key === 'Enter') comprobarCancion();
-      };
-    }
-
-    function renderPuzzleDia5(cuerpo) {
-      const urlImagen = 'foto5.jpeg';
-      const tamano = 94;
-      let estado = new Array(1, 2, 0, 4, 5, 3, 7, 8, 6);
-      let resuelto = false;
-
-      cuerpo.innerHTML = `
-        <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            ¡Buenos días, mi vida! Hoy te traje un reto visual para calentar un poco la mente. Desliza las piezas hasta ordenar por completo la imagen escondida (formato 3x3).
-          </p>
-          <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-            Tómate tu tiempo, ten paciencia y cuando logres armarla, desbloquearás tu siguiente pieza del misterio. ¡Mucho éxito!
-          </p>
-
-          <div id="puzzle5-tablero" style="display:grid; grid-template-columns:repeat(3, ${tamano}px); grid-template-rows:repeat(3, ${tamano}px); gap:3px; width:fit-content; margin:0 auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a; user-select:none;"></div>
-          <p style="font-size:0.8rem; color:#666; margin-top:8px; margin-bottom:0;">Toca una pieza junto al cuadro oscuro para deslizarla</p>
-        </div>
-
-        <div id="puzzle5-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            <strong>¡Lo lograste!</strong> Sabía que ningún desorden te iba a ganar.
-          </p>
-          <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
-            Aquí tienes tu quinta recompensa del calendario:
-          </p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">E</strong>
-          </div>
-          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">Guárdala muy bien junto a las anteriores. ¡Te amo muchísimo, nos vemos mañana en el Día 6!</p>
-        </div>
-      `;
-
-      const tablero = document.getElementById('puzzle5-tablero');
-      const imgTest = new Image();
-      let imagenFinal = urlImagen;
-      imgTest.onerror = () => {
-        imagenFinal = 'https://unsplash.com';
-        dibujar();
-      };
-      imgTest.onload = () => dibujar();
-      imgTest.src = urlImagen;
-
-      function dibujar() {
-        tablero.innerHTML = '';
-        estado.forEach((pieza, idx) => {
-          const celda = document.createElement('div');
-          celda.style.width = tamano + 'px';
-          celda.style.height = tamano + 'px';
-          celda.style.borderRadius = '3px';
-          celda.style.transition = 'transform 0.15s';
-
-          if (pieza === 8 && !resuelto) {
-            celda.style.backgroundColor = '#1c1c1c';
-          } else {
-            const fila = Math.floor(pieza / 3);
-            const col = pieza % 3;
-            celda.style.backgroundImage = `url('${imagenFinal}')`;
-            celda.style.backgroundSize = `${tamano * 3}px ${tamano * 3}px`;
-            celda.style.backgroundPosition = `-${col * tamano}px -${fila * tamano}px`;
-            celda.style.cursor = resuelto ? 'default' : 'pointer';
-            if (!resuelto) {
-              celda.onclick = () => mover(idx);
-            }
-          }
-          tablero.appendChild(celda);
-        });
-      }
-
-      function mover(idx) {
-        const vacioIdx = estado.indexOf(8);
-        const mismaFila = Math.floor(idx / 3) === Math.floor(vacioIdx / 3) && Math.abs(idx - vacioIdx) === 1;
-        const mismaCol = Math.abs(idx - vacioIdx) === 3;
-
-        if (mismaFila || mismaCol) {
-          const temp = estado[idx];
-          estado[idx] = estado[vacioIdx];
-          estado[vacioIdx] = temp;
-          if (estado.every((val, i) => val === i)) {
-            resuelto = true;
-            dibujar();
-            const exito = document.getElementById('puzzle5-exito');
-            exito.style.display = 'block';
-            exito.scrollIntoView({ behavior: 'smooth' });
-          } else {
-            dibujar();
-          }
-        }
-      }
-    }
-
-    function renderCrucigramaDia6(cuerpo) {
-      const mapa = new Array(
-        '0000000A00',
-        '0000000G00',
-        '0000MORAT0',
-        '0000000C00',
-        '0000000H00',
-        '00OBSESION',
-        '00000P0000',
-        '000ENERO00',
-        '00000E0000'
-      );
-
-      const numeros = {
-        '5-2': '1',
-        '0-7': '2',
-        '7-3': '3',
-        '5-5': '4',
-        '2-4': '5'
-      };
-
-      cuerpo.innerHTML = `
-        <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            ¡Llegamos al Día 6, mi vida! Hoy toca desempolvar nuestra memoria y nuestros códigos secretos. Completa este mini crucigrama con 5 palabras que solo tú y yo entendemos a la perfección.
-          </p>
-          <p style="font-size:0.95rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-            Cuando tengas todas las casillas llenas, desbloquearás tu sexta letra.
-          </p>
-
-          <div id="cruci6-grid" style="display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; max-width:360px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
-
-          <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.86rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
-            <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Horizontales:</p>
-            <ul style="margin:0 0 12px 0; padding-left:18px;">
-              <li><strong>1.</strong> Película que me recomendaste demasiado y que hasta el día de hoy nunca vi. (8 letras)</li>
-              <li><strong>3.</strong> El mes en el que me confesaste que yo te gustaba. (5 letras)</li>
-              <li><strong>5.</strong> Banda que nos gusta a los dos. (5 letras)</li>
-            </ul>
-            <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Verticales:</p>
-            <ul style="margin:0; padding-left:18px;">
-              <li><strong>2.</strong> Palabra que usábamos para decir que algo estaba muy abajo o pequeño. (6 letras)</li>
-              <li><strong>4.</strong> El nombre que le ponías a casi todo. (4 letras)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div id="cruci6-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-          <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-            <strong>¡Excelente memoria, mi vida!</strong> Definitivamente nadie más en el mundo podría haber resuelto este crucigrama (y prometo algún día por fin ver 'Obsesión' contigo).
-          </p>
-          <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
-            Aquí tienes tu sexta pieza del rompecabezas:
-          </p>
-          <div style="background:#4f7a0f; color:#e5c158; padding:14px; border-radius:6px; margin:14px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
-            <span style="font-size:0.95rem; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-            <strong style="font-size:2.4rem; letter-spacing:3px;">S</strong>
-          </div>
-          <p style="margin-bottom:0; font-style:italic; font-size:1.05rem;">Guárdala muy bien. ¡Te amo muchísimo, nos vemos mañana en el Día 7!</p>
-        </div>
-      `;
-
-      const gridEl = document.getElementById('cruci6-grid');
-      const inputs = new Array();
-
-      for (let r = 0; r < 9; r++) {
-        for (let c = 0; c < 10; c++) {
-          const letraCorrecta = mapa[r].charAt(c);
-          const celda = document.createElement('div');
-          celda.style.cssText = 'position:relative; aspect-ratio:1/1;';
-
-          if (letraCorrecta === '0') {
-            celda.style.background = '#1c1c1c';
-          } else {
-            const num = numeros[r + '-' + c];
-            if (num) {
-              const tag = document.createElement('span');
-              tag.innerText = num;
-              tag.style.cssText = 'position:absolute; top:1px; left:2px; font-size:0.55rem; font-weight:700; color:#4f7a0f; pointer-events:none; z-index:2;';
-              celda.appendChild(tag);
-            }
-
-            const inp = document.createElement('input');
-            inp.type = 'text';
-            inp.maxLength = 1;
-            inp.dataset.sol = letraCorrecta;
-            inp.style.cssText = 'width:100%; height:100%; border:none; border-radius:2px; background:#f2ece1; color:#1a1a1a; text-align:center; font-family:Montserrat,sans-serif; font-weight:700; font-size:0.95rem; text-transform:uppercase; padding:0; outline:none;';
-
-            inp.oninput = () => {
-              const val = inp.value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-              inp.value = val;
-              if (val === inp.dataset.sol) {
-                inp.style.background = '#4f7a0f';
-                inp.style.color = '#e5c158';
-              } else {
-                inp.style.background = '#f2ece1';
-                inp.style.color = '#1a1a1a';
-              }
-              comprobarCrucigrama();
-            };
-
-            celda.appendChild(inp);
-            inputs.push(inp);
-          }
-          gridEl.appendChild(celda);
-        }
-      }
-
-      function comprobarCrucigrama() {
-        const todoCorrecto = inputs.every(i => i.value === i.dataset.sol);
-        if (todoCorrecto) {
-          inputs.forEach(i => i.readOnly = true);
-          const exito = document.getElementById('cruci6-exito');
-          exito.style.display = 'block';
-          exito.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
-
-    function cerrarModal() { modal.style.display = 'none'; }
-    window.onclick = e => { if (e.target === modal) cerrarModal(); };
-  </script>
-</body>
-</html>
+Y por haber adivinado tan rápido, aquí tienes tu cuarta pieza del rompecabezas final:', '¡Te amo! Nos vemos mañana en el Día 5.') + '';
+document.getElementById('cancion4-btn').onclick = () => {
+const res = document.getElementById('cancion4-input').value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+if (res === 'mariposas amarillas') {
+document.getElementById('cancion4-error').style.display = 'none';
+document.getElementById('cancion4-form').style.display = 'none';
+const ex = document.getElementById('cancion4-exito');
+ex.style.display = 'block';
+ex.scrollIntoView({ behavior: 'smooth' });
+} else {
+document.getElementById('cancion4-error').style.display = 'block';
+}
+};
+}
+function renderPuzzleDia5(cuerpo) {
+const urlImagen = 'foto5.jpeg';
+const tamano = 92;
+let estado =;
+let resuelto = false;
+cuerpo.innerHTML = '¡Buenos días, mi vida! Hoy te traje un reto visual para calentar un poco la mente. Desliza las piezas hasta ordenar por completo la imagen escondida (formato 3x3).Tómate tu tiempo, ten paciencia y cuando logres armarla, desbloquearás tu siguiente pieza del misterio. ¡Mucho éxito!Toca una pieza junto al cuadro oscuro para deslizarla' + crearTarjetaLetra('E', '¡Lo lograste! Sabía que ningún desorden te iba a ganar. Aquí tienes tu quinta recompensa del calendario:', 'Guárdala muy bien junto a las anteriores. ¡Te amo muchísimo, nos vemos mañana en el Día 6!') + '';
+const tablero = document.createElement('div');
+tablero.style.cssText = 'display:grid;grid-template-columns:repeat(3,' + tamano + 'px);grid-template-rows:repeat(3,' + tamano + 'px);gap:3px;width:fit-content;margin:0 auto;background:#121212;padding:5px;border-radius:6px;border:1px solid #b88b4a;user-select:none';
+document.getElementById('p5-box').appendChild(tablero);
+const imgTest = new Image();
+let imagenFinal = urlImagen;
+imgTest.onerror = () => { imagenFinal = 'unsplash.com'; dibujar(); };
+imgTest.onload = () => dibujar();
+imgTest.src = urlImagen;
+function dibujar() {
+tablero.innerHTML = '';
+estado.forEach((pieza, idx) => {
+const celda = document.createElement('div');
+celda.style.width = tamano + 'px';
+celda.style.height = tamano + 'px';
+celda.style.borderRadius = '3px';
+if (pieza === 8 && !resuelto) {
+celda.style.backgroundColor = '#1c1c1c';
+} else {
+const fila = Math.floor(pieza / 3);
+const col = pieza % 3;
+celda.style.backgroundImage = 'url("' + imagenFinal + '")';
+celda.style.backgroundSize = (tamano * 3) + 'px ' + (tamano * 3) + 'px';
+celda.style.backgroundPosition = '-' + (col * tamano) + 'px -' + (fila * tamano) + 'px';
+celda.style.cursor = resuelto ? 'default' : 'pointer';
+if (!resuelto) {
+celda.onclick = () => {
+const vacioIdx = estado.indexOf(8);
+if ((Math.floor(idx / 3) === Math.floor(vacioIdx / 3) && Math.abs(idx - vacioIdx) === 1) || Math.abs(idx - vacioIdx) === 3) {
+const temp = estado[idx]; estado[idx] = estado[vacioIdx]; estado[vacioIdx] = temp;
+if (estado.every((val, i) => val === i)) {
+resuelto = true; dibujar();
+const ex = document.getElementById('puzzle5-exito'); ex.style.display = 'block'; ex.scrollIntoView({ behavior: 'smooth' });
+} else dibujar();
+}
+};
+}
+}
+tablero.appendChild(celda);
+});
+}
+}
+function renderCrucigramaDia6(cuerpo) {
+const mapa = ['0000000A00','0000000G00','0000MORAT0','0000000C00','0000000H00','00OBSESION','00000P0000','000ENERO00','00000E0000'];
+const numeros = { '5-2': '1', '0-7': '2', '7-3': '3', '5-5': '4', '2-4': '5' };
+cuerpo.innerHTML = '¡Llegamos al Día 6, mi vida! Hoy toca desempolvar nuestra memoria y nuestros códigos secretos. Completa este mini crucigrama con 5 palabras que solo tú y yo entendemos a la perfección.Cuando tengas todas las casillas llenas, desbloquearás tu sexta letra.Horizontales:1. Película que me recomendaste demasiado y que hasta el día de hoy nunca vi. (8 letras)3. El mes en el que me confesaste que yo te gustaba. (5 letras)5. Banda que nos gusta a los dos. (5 letras)Verticales:2. Palabra que usábamos para decir que algo estaba muy abajo o pequeño. (6 letras)4. El nombre que le ponías a casi todo. (4 letras)' + crearTarjetaLetra('S', '¡Excelente memoria, mi vida! Definitivamente nadie más en el mundo podría haber resuelto este crucigrama (y prometo algún día por fin ver 'Obsesión' contigo). Aquí tienes tu sexta pieza del rompecabezas:', 'Guárdala muy bien. ¡Te amo muchísimo, nos vemos mañana en el Día 7!') + '';
+const gridEl = document.createElement('div');
+gridEl.style.cssText = 'display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:350px;margin:0 auto;background:#121212;padding:5px;border-radius:6px;border:1px solid #b88b4a';
+document.getElementById('c6-box').appendChild(gridEl);
+const inputs = [];
+for (let r = 0; r < 9; r++) {
+for (let c = 0; c < 10; c++) {
+const letraCorrecta = mapa[r].charAt(c);
+const celda = document.createElement('div');
+celda.style.cssText = 'position:relative;aspect-ratio:1/1';
+if (letraCorrecta === '0') {
+celda.style.background = '#1c1c1c';
+} else {
+const num = numeros[r + '-' + c];
+if (num) {
+const tag = document.createElement('span');
+tag.innerText = num;
+tag.style.cssText = 'position:absolute;top:1px;left:2px;font-size:0.55rem;font-weight:700;color:#4f7a0f;pointer-events:none;z-index:2';
+celda.appendChild(tag);
+}
+const inp = document.createElement('input');
+inp.type = 'text'; inp.maxLength = 1; inp.dataset.sol = letraCorrecta;
+inp.style.cssText = 'width:100%;height:100%;border:none;border-radius:2px;background:#f2ece1;color:#1a1a1a;text-align:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:0.95rem;text-transform:uppercase;padding:0;outline:none';
+inp.oninput = () => {
+const val = inp.value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+inp.value = val;
+inp.style.background = val === inp.dataset.sol ? '#4f7a0f' : '#f2ece1';
+inp.style.color = val === inp.dataset.sol ? '#e5c158' : '#1a1a1a';
+if (inputs.every(i => i.value === i.dataset.sol)) {
+inputs.forEach(i => i.readOnly = true);
+const ex = document.getElementById('cruci6-exito'); ex.style.display = 'block'; ex.scrollIntoView({ behavior: 'smooth' });
+}
+};
+celda.appendChild(inp);
+inputs.push(inp);
+}
+gridEl.appendChild(celda);
+}
+}
+}
+function renderPuzzleDia7(cuerpo) {
+const urlImagen = 'foto7.jpeg';
+const cols = 3, filas = 4, anchoPieza = 90, altoPieza = 80;
+let orden =;
+let seleccionada = -1, resuelto = false;
+cuerpo.innerHTML = '¡Cumplimos nuestra primera semana juntos en este calendario, mi vida! Hoy te traje un rompecabezas de una imagen muy especial que me saca una sonrisa cada vez que la veo.Une todas las piezas con calma (sin hacer trampa) y cuando la imagen esté completa, desbloquearás tu séptima letra. ¡A armar!Toca una pieza y luego otra para intercambiarlas de lugar' + crearTarjetaLetra('I', '¡Lo armaste perfecto! Así como encaja cada pieza de esa foto, así encajas tú en mi vida y en mis días. Aquí tienes tu séptima recompensa del calendario:', 'Anótala bien junto a las otras seis. ¡Te amo muchísimo, nos vemos mañana en el Día 8!') + '';
+const tablero = document.createElement('div');
+tablero.style.cssText = 'display:grid;grid-template-columns:repeat(' + cols + ',' + anchoPieza + 'px);grid-template-rows:repeat(' + filas + ',' + altoPieza + 'px);gap:3px;width:fit-content;margin:0 auto;background:#121212;padding:5px;border-radius:6px;border:1px solid #b88b4a;user-select:none';
+document.getElementById('p7-box').appendChild(tablero);
+const imgTest = new Image();
+let imagenFinal = urlImagen;
+imgTest.onerror = () => { imagenFinal = 'unsplash.com'; dibujar(); };
+imgTest.onload = () => dibujar();
+imgTest.src = urlImagen;
+function dibujar() {
+tablero.innerHTML = '';
+orden.forEach((piezaReal, idxActual) => {
+const celda = document.createElement('div');
+const fila = Math.floor(piezaReal / cols);
+const col = piezaReal % cols;
+celda.style.width = anchoPieza + 'px';
+celda.style.height = altoPieza + 'px';
+celda.style.backgroundImage = 'url("' + imagenFinal + '")';
+celda.style.backgroundSize = (anchoPieza * cols) + 'px ' + (altoPieza * filas) + 'px';
+celda.style.backgroundPosition = '-' + (col * anchoPieza) + 'px -' + (fila * altoPieza) + 'px';
+celda.style.borderRadius = '2px';
+celda.style.cursor = resuelto ? 'default' : 'pointer';
+if (seleccionada === idxActual && !resuelto) {
+celda.style.boxShadow = 'inset 0 0 0 3px #e5c158';
+celda.style.transform = 'scale(0.95)';
+}
+if (!resuelto) {
+celda.onclick = () => {
+if (seleccionada === -1) { seleccionada = idxActual; dibujar(); }
+else if (seleccionada === idxActual) { seleccionada = -1; dibujar(); }
+else {
+const temp = orden[seleccionada]; orden[seleccionada] = orden[idxActual]; orden[idxActual] = temp;
+seleccionada = -1;
+if (orden.every((val, i) => val === i)) {
+resuelto = true; dibujar();
+const ex = document.getElementById('puzzle7-exito'); ex.style.display = 'block'; ex.scrollIntoView({ behavior: 'smooth' });
+} else dibujar();
+}
+};
+}
+tablero.appendChild(celda);
+});
+}
+}
+function renderMisionDia8(cuerpo) {
+const claveSecreta = 'CORAZON10';
+cuerpo.innerHTML = '¡Buenos días, mi vida! Hoy dejamos un rato los juegos de pantalla o papel porque te tengo una misión en el mundo real.Tu reto de hoy:Tienes que enviarme una foto de un corazón hecho de la forma más creativa que puedas usando únicamente cosas que tengas a la mano en este exacto momento (pueden ser objetos de tu escritorio, comida, cables, ropa, sombras... ¡lo que se te ocurra!).En cuanto reciba mi foto y le dé el visto bueno a tu creatividad, te daré la clave para desbloquear la octava letra del calendario. ¡Sorpréndeme!Desbloquear recompensa¡Primero envíame la foto de tu corazón por chat para darte la clave! 📸💛' + crearTarjetaLetra('D', '¡10/10 en creatividad, mi amor! Me encantó tu corazón, definitivamente tienes mucho talento (y me acabas de alegrar el día por completo con esa foto). Misión cumplida. Aquí tienes tu recompensa de hoy:', 'Guárdala muy bien con las demás. ¡Te amo muchísimo, nos vemos mañana en el Día 9!') + '';
+document.getElementById('mision8-btn').onclick = () => {
+if (document.getElementById('mision8-input').value.trim().toUpperCase() === claveSecreta) {
+document.getElementById('mision8-error').style.display = 'none';
+document.getElementById('mision8-form').style.display = 'none';
+const ex = document.getElementById('mision8-exito'); ex.style.display = 'block'; ex.scrollIntoView({ behavior: 'smooth' });
+} else {
+document.getElementById('mision8-error').style.display = 'block';
+}
+};
+}
+function renderLaberintoDia11(cuerpo) {
+const mapa = [,
+,
+,
+,
+,
+,
+,
+,
+,
+,
+[0,0,0,0,0,0,0,0,0,0,2]
+];
+let posR = 0, posC = 0, rastro = new Set(['0-0']), ganado = false;
+cuerpo.innerHTML = '¡Buenos días, mi vida! Ya pasamos los primeros 10 días del calendario y hoy quiero proponerte un reto diferente.Dicen que todos los caminos llevan a donde queremos estar, pero hoy vas a tener que encontrar el correcto. Guía tu camino desde donde estás tú (ÉL) hasta llegar a mí (YO) sin chocar con ningún muro.▲◀▼▶Usa las flechas para avanzar hasta llegar a YO' + crearTarjetaLetra('N', '¡Llegaste! Sabía que no importa qué tan enredado esté el camino o qué tan lejos estemos, siempre vas a encontrar la forma de llegar hasta mí. Aquí tienes tu undécima pieza del misterio:', 'Guárdala muy bien junto a las otras diez. ¡Te amo muchísimo, nos vemos mañana en el Día 12!') + '';
+const gridEl = document.createElement('div');
+gridEl.style.cssText = 'display:grid;grid-template-columns:repeat(11,1fr);gap:2px;max-width:340px;margin:0 auto;background:#121212;padding:6px;border-radius:6px;border:1px solid #b88b4a;user-select:none';
+document.getElementById('l11-box').appendChild(gridEl);
+function dibujar() {
+gridEl.innerHTML = '';
+for (let r = 0; r < 11; r++) {
+for (let c = 0; c < 11; c++) {
+const celda = document.createElement('div');
+celda.style.cssText = 'aspect-ratio:1/1;border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:700;font-size:0.65rem';
+if (r === posR && c === posC) { celda.style.background = '#4f7a0f'; celda.style.color = '#e5c158'; celda.style.boxShadow = 'inset 0 0 0 1px #e5c158'; celda.innerText = 'ÉL'; }
+else if (mapa[r][c] === 2) { celda.style.background = '#e5c158'; celda.style.color = '#121212'; celda.innerText = 'YO'; }
+else if (mapa[r][c] === 1) { celda.style.background = '#1c1c1c'; }
+else { celda.style.background = rastro.has(r + '-' + c) ? '#e6d8b8' : '#f2ece1'; }
+gridEl.appendChild(celda);
+}
+}
+}
+function mover(dr, dc) {
+if (ganado) return;
+const nr = posR + dr, nc = posC + dc;
+if (nr >= 0 && nr < 11 && nc >= 0 && nc < 11 && mapa[nr][nc] !== 1) {
+posR = nr; posC = dc + posC; rastro.add(posR + '-' + posC); dibujar();
+if (mapa[posR][posC] === 2) {
+ganado = true;
+const ex = document.getElementById('lab11-exito'); ex.style.display = 'block'; ex.scrollIntoView({ behavior: 'smooth' });
+}
+}
+}
+document.getElementById('btn-up11').onclick = () => mover(-1, 0);
+document.getElementById('btn-down11').onclick = () => mover(1, 0);
+document.getElementById('btn-left11').onclick = () => mover(0, -1);
+document.getElementById('btn-right11').onclick = () => mover(0, 1);
+dibujar();
+}
+function cerrarModal() { modal.style.display = 'none'; }
+window.onclick = e => { if (e.target === modal) cerrarModal(); };
