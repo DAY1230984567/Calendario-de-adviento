@@ -1,4 +1,4 @@
-contenidoDias = {
+contenidoDias[4] = {
   titulo: 'Día 4 · Adivina la Canción Oculta',
   iniciar: function(cuerpo) {
     cuerpo.innerHTML = `
