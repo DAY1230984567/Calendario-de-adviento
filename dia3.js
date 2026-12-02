@@ -1,4 +1,4 @@
-contenidoDias = {
+contenidoDias[3] = {
   titulo: 'Día 3 · ¿Qué tanto me conoces?',
   iniciar: function(cuerpo) {
     const preguntas = new Array(
