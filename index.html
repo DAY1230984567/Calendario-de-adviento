@@ -243,51 +243,29 @@
       const ok = MODO_PRUEBA || (hoy.getMonth() === 11 && hoy.getDate() >= item.dia);
       if (!ok) {
         cajon.classList.add('bloqueado');
-        cajon.onclick = () => alert('Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
+        cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
       } else {
+        // Solo descarga el archivo del día si la fecha ya está autorizada
+        const scriptDia = document.createElement('script');
+        scriptDia.src = 'dia' + item.dia + '.js';
+        document.body.appendChild(scriptDia);
+
         cajon.onclick = () => {
           cajon.classList.add('abierto');
           const d = contenidoDias[item.dia];
           document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
-  
           const cuerpo = document.getElementById('modal-cuerpo');
           if (d && d.iniciar) d.iniciar(cuerpo);
           else cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
-       
           modal.style.display = 'flex';
         };
       }
       grid.appendChild(cajon);
     });
 
-        function cerrarModal() { modal.style.display = 'none'; }
+    function cerrarModal() { modal.style.display = 'none'; }
     window.onclick = e => { if (e.target === modal) cerrarModal(); };
   </script>
-  <!-- Aquí se cargan automáticamente los 25 días por separado -->
-  <script src="dia1.js"></script>
-  <script src="dia2.js"></script>
-  <script src="dia3.js"></script>
-  <script src="dia4.js"></script>
-  <script src="dia5.js"></script>
-  <script src="dia6.js"></script>
-  <script src="dia7.js"></script>
-  <script src="dia8.js"></script>
-  <script src="dia9.js"></script>
-  <script src="dia10.js"></script>
-  <script src="dia11.js"></script>
-  <script src="dia12.js"></script>
-  <script src="dia13.js"></script>
-  <script src="dia14.js"></script>
-  <script src="dia15.js"></script>
-  <script src="dia16.js"></script>
-  <script src="dia17.js"></script>
-  <script src="dia18.js"></script>
-  <script src="dia19.js"></script>
-  <script src="dia20.js"></script>
-  <script src="dia21.js"></script>
-  <script src="dia22.js"></script>
-  <script src="dia23.js"></script>
-  <script src="dia24.js"></script>
-  <script src="dia25.js"></script>
 </body>
 </html>
+
