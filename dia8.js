@@ -1,4 +1,4 @@
-contenidoDias = {
+contenidoDias[8] = {
   titulo: 'Día 8 · Misión Fotográfica del Día',
   iniciar: function(cuerpo) {
     const claveSecreta = 'CORAZON10';
