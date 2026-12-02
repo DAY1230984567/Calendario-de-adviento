@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -180,10 +180,9 @@
     </div>
   </div>
 
-  <script>
-      const MODO_PRUEBA = window.location.search.includes('yo=1');
+  <script>  
+ const MODO_PRUEBA = window.location.search.includes('yo=1');
 
-    // Claves ocultas por día para que no pueda adivinar el enlace del archivo
     const clavesArchivos = {
       1: 'dia1.js',
       2: 'dia2_m9x.js',
@@ -260,16 +259,14 @@
     const grid = document.getElementById('grid-calendario');
     const modal = document.getElementById('modal');
 
-        async function iniciarCalendario() {
+    async function iniciarCalendario() {
       let mesReal = 11;
       let diaReal = 1;
 
       try {
-        // Lee la hora real directamente desde el servidor de GitHub (imposible de engañar cambiando la hora del celular/PC)
         const resp = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
         const fechaServidor = resp.headers.get('Date');
         if (fechaServidor) {
-          // Convertir la hora universal del servidor a hora exacta de Colombia (UTC-5)
           const utcMs = new Date(fechaServidor).getTime();
           const colombiaDate = new Date(utcMs - (5 * 60 * 60 * 1000));
           mesReal = colombiaDate.getUTCMonth();
@@ -309,3 +306,10 @@
     }
 
     iniciarCalendario();
+
+    function cerrarModal() { modal.style.display = 'none'; }
+    window.onclick = e => { if (e.target === modal) cerrarModal(); };
+  </script>
+</body>
+</html>
+
