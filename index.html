@@ -181,7 +181,36 @@
   </div>
 
   <script>
-    const MODO_PRUEBA = window.location.search.includes('yo=1');
+      const MODO_PRUEBA = window.location.search.includes('yo=1');
+
+    // Claves ocultas por día para que no pueda adivinar el enlace del archivo
+    const clavesArchivos = {
+      1: 'dia1.js',
+      2: 'dia2_m9x.js',
+      3: 'dia3_p4q.js',
+      4: 'dia4_v7z.js',
+      5: 'dia5_r2w.js',
+      6: 'dia6_t8n.js',
+      7: 'dia7_h5c.js',
+      8: 'dia8_b3k.js',
+      9: 'dia9_f6j.js',
+      10: 'dia10_w1m.js',
+      11: 'dia11_z4v.js',
+      12: 'dia12_q8r.js',
+      13: 'dia13_n5t.js',
+      14: 'dia14_c2y.js',
+      15: 'dia15_x7p.js',
+      16: 'dia16_k3d.js',
+      17: 'dia17_j9s.js',
+      18: 'dia18_v4g.js',
+      19: 'dia19_m6l.js',
+      20: 'dia20_p2b.js',
+      21: 'dia21_r8f.js',
+      22: 'dia22_t5h.js',
+      23: 'dia23_w9n.js',
+      24: 'dia24_y3c.js',
+      25: 'dia25_z7k.js'
+    };
 
     const contenidoDias = {};
 
@@ -230,42 +259,57 @@
 
     const grid = document.getElementById('grid-calendario');
     const modal = document.getElementById('modal');
-    const hoy = new Date();
 
-    estructura.forEach(item => {
-      const cajon = document.createElement('div');
-      cajon.className = 'cajon ' + item.clase;
-      let html = '<span class="numero">' + item.dia + '</span>';
-      if (item.s && siluetas[item.s]) html += '<div class="silueta-deco">' + siluetas[item.s] + '</div>';
-      if (item.t) html += '<span class="texto-deco">' + item.t + '</span>';
-      cajon.innerHTML = html;
+    async function iniciarCalendario() {
+      let mesReal = new Date().getMonth();
+      let diaReal = new Date().getDate();
 
-      const ok = MODO_PRUEBA || (hoy.getMonth() === 11 && hoy.getDate() >= item.dia);
-      if (!ok) {
-        cajon.classList.add('bloqueado');
-        cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Este cajón se desbloqueará el ' + item.dia + ' de diciembre ✨');
-      } else {
-        // Solo descarga el archivo del día si la fecha ya está autorizada
-        const scriptDia = document.createElement('script');
-        scriptDia.src = 'dia' + item.dia + '.js';
-        document.body.appendChild(scriptDia);
+      // Consulta la hora oficial de Colombia en internet para evitar que adelante el reloj del PC
+      try {
+        const resp = await fetch('https://worldtimeapi.org');
+        const data = await resp.json();
+        const fechaNet = new Date(data.datetime);
+        mesReal = fechaNet.getMonth();
+        diaReal = fechaNet.getDate();
+      } catch (e) {}
 
-        cajon.onclick = () => {
-          cajon.classList.add('abierto');
-          const d = contenidoDias[item.dia];
-          document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
-          const cuerpo = document.getElementById('modal-cuerpo');
-          if (d && d.iniciar) d.iniciar(cuerpo);
-          else cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
-          modal.style.display = 'flex';
-        };
-      }
-      grid.appendChild(cajon);
-    });
+      estructura.forEach(item => {
+        const cajon = document.createElement('div');
+        cajon.className = 'cajon ' + item.clase;
+        let html = '<span class="numero">' + item.dia + '</span>';
+        if (item.s && siluetas[item.s]) html += '<div class="silueta-deco">' + siluetas[item.s] + '</div>';
+        if (item.t) html += '<span class="texto-deco">' + item.t + '</span>';
+        cajon.innerHTML = html;
+
+        const ok = MODO_PRUEBA || (mesReal === 11 && diaReal >= item.dia);
+        if (!ok) {
+          cajon.classList.add('bloqueado');
+          cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Ni adelantando el reloj funciona. Vuelve el ' + item.dia + ' de diciembre ✨');
+        } else {
+          const scriptDia = document.createElement('script');
+          scriptDia.src = clavesArchivos[item.dia];
+          document.body.appendChild(scriptDia);
+
+          cajon.onclick = () => {
+            cajon.classList.add('abierto');
+            const d = contenidoDias[item.dia];
+            document.getElementById('modal-titulo').innerText = d ? d.titulo : 'Día ' + item.dia + ' de Diciembre';
+            const cuerpo = document.getElementById('modal-cuerpo');
+            if (d && d.iniciar) d.iniciar(cuerpo);
+            else cuerpo.innerHTML = d ? d.html : '<p>Espacio listo para la sorpresa del día ' + item.dia + '.</p>';
+            modal.style.display = 'flex';
+          };
+        }
+        grid.appendChild(cajon);
+      });
+    }
+
+    iniciarCalendario();
 
     function cerrarModal() { modal.style.display = 'none'; }
     window.onclick = e => { if (e.target === modal) cerrarModal(); };
   </script>
 </body>
 </html>
+
 
