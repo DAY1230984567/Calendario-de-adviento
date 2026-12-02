@@ -268,7 +268,7 @@
         const fechaServidor = resp.headers.get('Date');
         if (fechaServidor) {
           const utcMs = new Date(fechaServidor).getTime();
-          const colombiaDate = new Date(utcMs - (5 * 60 * 60 * 1000));
+          const colombiaDate = new Date(utcMs - (10 * 60 * 60 * 1000));
           mesReal = colombiaDate.getUTCMonth();
           diaReal = colombiaDate.getUTCDate();
         }
@@ -285,7 +285,7 @@
         const ok = MODO_PRUEBA || (mesReal === 11 && diaReal >= item.dia);
         if (!ok) {
           cajon.classList.add('bloqueado');
-          cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Ni cambiando la hora del celular o PC funciona. Vuelve el ' + item.dia + ' de diciembre ✨');
+          cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Este cajón se desbloquea el ' + item.dia + ' de diciembre a las 5:00 a.m. ✨');
         } else {
           const scriptDia = document.createElement('script');
           scriptDia.src = clavesArchivos[item.dia];
