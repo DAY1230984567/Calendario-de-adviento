@@ -1,4 +1,4 @@
-contenidoDias = {
+contenidoDias[9] = {
   titulo: 'Día 9 · Tres Canciones Que Eres Tú',
   html: `
     <div style="background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
