@@ -260,17 +260,21 @@
     const grid = document.getElementById('grid-calendario');
     const modal = document.getElementById('modal');
 
-    async function iniciarCalendario() {
-      let mesReal = new Date().getMonth();
-      let diaReal = new Date().getDate();
+        async function iniciarCalendario() {
+      let mesReal = 11;
+      let diaReal = 1;
 
-      // Consulta la hora oficial de Colombia en internet para evitar que adelante el reloj del PC
       try {
-        const resp = await fetch('https://worldtimeapi.org');
-        const data = await resp.json();
-        const fechaNet = new Date(data.datetime);
-        mesReal = fechaNet.getMonth();
-        diaReal = fechaNet.getDate();
+        // Lee la hora real directamente desde el servidor de GitHub (imposible de engañar cambiando la hora del celular/PC)
+        const resp = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+        const fechaServidor = resp.headers.get('Date');
+        if (fechaServidor) {
+          // Convertir la hora universal del servidor a hora exacta de Colombia (UTC-5)
+          const utcMs = new Date(fechaServidor).getTime();
+          const colombiaDate = new Date(utcMs - (5 * 60 * 60 * 1000));
+          mesReal = colombiaDate.getUTCMonth();
+          diaReal = colombiaDate.getUTCDate();
+        }
       } catch (e) {}
 
       estructura.forEach(item => {
@@ -284,7 +288,7 @@
         const ok = MODO_PRUEBA || (mesReal === 11 && diaReal >= item.dia);
         if (!ok) {
           cajon.classList.add('bloqueado');
-          cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Ni adelantando el reloj funciona. Vuelve el ' + item.dia + ' de diciembre ✨');
+          cajon.onclick = () => alert('¡Buen intento, tramposo! 😜 Ni cambiando la hora del celular o PC funciona. Vuelve el ' + item.dia + ' de diciembre ✨');
         } else {
           const scriptDia = document.createElement('script');
           scriptDia.src = clavesArchivos[item.dia];
@@ -305,11 +309,3 @@
     }
 
     iniciarCalendario();
-
-    function cerrarModal() { modal.style.display = 'none'; }
-    window.onclick = e => { if (e.target === modal) cerrarModal(); };
-  </script>
-</body>
-</html>
-
-
