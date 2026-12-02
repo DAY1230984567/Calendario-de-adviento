@@ -1,4 +1,4 @@
-contenidoDias = {
+contenidoDias[5] = {
   titulo: 'Día 5 · Puzle de Nuestro Recuerdo',
   iniciar: function(cuerpo) {
     const urlImagen = 'foto5.jpeg';
