@@ -1,24 +1,30 @@
-contenidoDias[6] = {
+iu niu ncontenidoDias[6] = {
   titulo: 'Día 6 · Crucigrama "Nuestros Códigos"',
   iniciar: function(cuerpo) {
+    // Cruces exactos:
+    // 1 (H) OBSESION -> fila 5, cols 2..9
+    // 2 (V) AGACHO   -> col 9, filas 0..5 (termina en la O de OBSESION)
+    // 5 (H) MORAT    -> fila 2, cols 6..10 (la A cae en col 9 de AGACHO)
+    // 4 (V) PEPE     -> col 5, filas 5..8 (empieza en la E de OBSESION)
+    // 3 (H) ENERO    -> fila 7, cols 3..7 (la E cae en col 5 de PEPE)
     const mapa = new Array(
-      '0000000A00',
-      '0000000G00',
-      '0000MORAT0',
-      '0000000C00',
-      '0000000H00',
-      '00OBSESION',
-      '00000P0000',
-      '000ENERO00',
-      '00000E0000'
+      '000000000A0',
+      '000000000G0',
+      '000000MORAT',
+      '000000000C0',
+      '000000000H0',
+      '00OBSESION0',
+      '00000P00000',
+      '000ENERO000',
+      '00000E00000'
     );
 
     const numeros = {
       '5-2': '1',
-      '0-7': '2',
+      '0-9': '2',
       '7-3': '3',
       '5-5': '4',
-      '2-4': '5'
+      '2-6': '5'
     };
 
     cuerpo.innerHTML = `
@@ -30,7 +36,7 @@ contenidoDias[6] = {
           Cuando tengas todas las casillas llenas, desbloquearás tu sexta letra.
         </p>
 
-        <div id="cruci6-grid" style="display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; max-width:360px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
+        <div id="cruci6-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:370px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
 
         <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.86rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
           <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Horizontales:</p>
@@ -66,7 +72,7 @@ contenidoDias[6] = {
     const inputs = new Array();
 
     for (let r = 0; r < 9; r++) {
-      for (let c = 0; c < 10; c++) {
+      for (let c = 0; c < 11; c++) {
         const letraCorrecta = mapa[r].charAt(c);
         const celda = document.createElement('div');
         celda.style.cssText = 'position:relative; aspect-ratio:1/1;';
