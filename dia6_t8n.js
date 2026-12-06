@@ -1,12 +1,6 @@
-iu niu ncontenidoDias[6] = {
+contenidoDias[6] = {
   titulo: 'Día 6 · Crucigrama "Nuestros Códigos"',
   iniciar: function(cuerpo) {
-    // Cruces exactos:
-    // 1 (H) OBSESION -> fila 5, cols 2..9
-    // 2 (V) AGACHO   -> col 9, filas 0..5 (termina en la O de OBSESION)
-    // 5 (H) MORAT    -> fila 2, cols 6..10 (la A cae en col 9 de AGACHO)
-    // 4 (V) PEPE     -> col 5, filas 5..8 (empieza en la E de OBSESION)
-    // 3 (H) ENERO    -> fila 7, cols 3..7 (la E cae en col 5 de PEPE)
     const mapa = new Array(
       '000000000A0',
       '000000000G0',
@@ -28,19 +22,19 @@ iu niu ncontenidoDias[6] = {
     };
 
     cuerpo.innerHTML = `
-      <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-        <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
+      <div style="background:#fffdf9; padding:18px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <p style="font-size:1.02rem; color:#1a1a1a; margin-top:0; line-height:1.55;">
           ¡Llegamos al Día 6, mi vida! Hoy toca desempolvar nuestra memoria y nuestros códigos secretos. Completa este mini crucigrama con 5 palabras que solo tú y yo entendemos a la perfección.
         </p>
-        <p style="font-size:0.95rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-          Cuando tengas todas las casillas llenas, desbloquearás tu sexta letra.
+        <p style="font-size:0.92rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
+          Cuando todas las casillas se pongan verdes, desbloquearás tu sexta letra.
         </p>
 
-        <div id="cruci6-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:370px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
+        <div id="cruci6-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:380px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
 
-        <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.86rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
+        <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.84rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
           <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Horizontales:</p>
-          <ul style="margin:0 0 12px 0; padding-left:18px;">
+          <ul style="margin:0 0 10px 0; padding-left:18px;">
             <li><strong>1.</strong> Película que me recomendaste demasiado y que hasta el día de hoy nunca vi. (8 letras)</li>
             <li><strong>3.</strong> El mes en el que me confesaste que yo te gustaba. (5 letras)</li>
             <li><strong>5.</strong> Banda que nos gusta a los dos. (5 letras)</li>
@@ -91,6 +85,7 @@ iu niu ncontenidoDias[6] = {
           const inp = document.createElement('input');
           inp.type = 'text';
           inp.maxLength = 1;
+          inp.autocomplete = 'off';
           inp.dataset.sol = letraCorrecta;
           inp.style.cssText = 'width:100%; height:100%; border:none; border-radius:2px; background:#f2ece1; color:#1a1a1a; text-align:center; font-family:Montserrat,sans-serif; font-weight:700; font-size:0.95rem; text-transform:uppercase; padding:0; outline:none;';
 
