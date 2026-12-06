@@ -26,7 +26,7 @@ contenidoDias[6] = {
             CUPÓN DE SALIDA SORPRESA
           </h3>
           <p style="font-size:0.98rem; margin:0 0 14px 0; line-height:1.5;">
-            Válido por una salida juntos con todos los gastos y planes incluidos. Solo tienes que estar listo y dejarme sorprenderte.
+            Válido por una salida juntos con un plan sorpresa...
           </p>
           <div style="background:rgba(18, 18, 18, 0.45); border:1px solid #e5c158; border-radius:6px; padding:10px; font-family:'Montserrat', sans-serif; font-size:0.88rem;">
             <strong style="color:#e5c158;">📅 Canjeable únicamente:</strong><br>
