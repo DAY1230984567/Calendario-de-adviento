@@ -3,13 +3,13 @@ contenidoDias[5] = {
   iniciar: function(cuerpo) {
     const urlImagen = 'foto5.jpeg';
     const tamano = 94;
- let estado = new Array(8, 0, 2, 3, 1, 5, 6, 4, 7);
+    let estado = new Array(8, 0, 2, 3, 1, 5, 6, 4, 7);
     let resuelto = false;
 
     cuerpo.innerHTML = `
       <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
         <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          ¡Buenos días, mi vida! Hoy te traje un reto visual para calentar un poco la mente. Desliza las piezas hasta ordenar por completo la imagen escondida (formato 3x3).
+          ¡Buenas noches, mi vida! Hoy te traje un reto visual para calentar un poco la mente. Desliza las piezas hasta ordenar por completo la imagen escondida (formato 3x3).
         </p>
         <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
           Tómate tu tiempo, ten paciencia y cuando logres armarla, desbloquearás tu siguiente pieza del misterio. ¡Mucho éxito!
@@ -20,7 +20,7 @@ contenidoDias[5] = {
 
       <div id="puzzle5-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
         <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          <strong>¡Lo lograste!</strong> Sabía que ningún desorden te iba a ganar.
+          <strong>Perdón por los errores, pero ya ahora sí pudiste unir las piezas... ¡Lo lograste!</strong> Sabía que ningún desorden te iba a ganar.
         </p>
         <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
           Aquí tienes tu quinta recompensa del calendario:
