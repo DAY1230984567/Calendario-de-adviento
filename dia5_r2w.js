@@ -3,7 +3,7 @@ contenidoDias[5] = {
   iniciar: function(cuerpo) {
     const urlImagen = 'foto5.jpeg';
     const tamano = 94;
-    let estado = new Array(0, 2, 5, 3, 8, 4, 1, 6, 7);
+ let estado = new Array(8, 0, 2, 3, 1, 5, 6, 4, 7);
     let resuelto = false;
 
     cuerpo.innerHTML = `
