@@ -1,32 +1,66 @@
 contenidoDias[7] = {
-  titulo: 'Día 7 · Rompecabezas Especial',
+  titulo: 'Día 7 · Crucigrama "Nuestros Códigos"',
   iniciar: function(cuerpo) {
-    const urlImagen = 'foto7.jpeg';
-    const cols = 3;
-    const filas = 4;
-    const anchoPieza = 92;
-    const altoPieza = 82;
+    const hora = new Date().getHours();
+    let saludo = '¡Buenas noches, mi vida!';
+    if (hora >= 5 && hora < 12) {
+      saludo = '¡Buenos días, mi vida!';
+    } else if (hora >= 12 && hora < 19) {
+      saludo = '¡Buenas tardes, mi vida!';
+    }
 
-    let orden = new Array(5, 10, 2, 8, 0, 11, 4, 7, 1, 9, 3, 6);
-    let seleccionada = -1;
-    let resuelto = false;
+    const mapa = new Array(
+      '000000000A0',
+      '000000000G0',
+      '000000MORAT',
+      '000000000C0',
+      '000000000H0',
+      '00OBSESION0',
+      '00000P00000',
+      '000ENERO000',
+      '00000E00000'
+    );
+
+    const numeros = {
+      '5-2': '1',
+      '0-9': '2',
+      '7-3': '3',
+      '5-5': '4',
+      '2-6': '5'
+    };
 
     cuerpo.innerHTML = `
-      <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
-        <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          ¡Cumplimos nuestra primera semana juntos en este calendario, mi vida! Hoy te traje un rompecabezas de una imagen muy especial que me saca una sonrisa cada vez que la veo.
+      <div style="background:#fffdf9; padding:18px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <p style="font-size:1.15rem; font-weight:700; color:#4f7a0f; margin-top:0; margin-bottom:10px;">
+          ${saludo}
         </p>
-        <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-          Une todas las piezas con calma (sin hacer trampa) y cuando la imagen esté completa, desbloquearás tu séptima letra. ¡A armar!
+        <p style="font-size:1.02rem; color:#1a1a1a; margin-top:0; line-height:1.55;">
+          ¡Cumplimos nuestra primera semana juntos en este calendario! Hoy toca desempolvar nuestra memoria y nuestros códigos secretos. Completa este mini crucigrama con 5 palabras que solo tú y yo entendemos a la perfección.
+        </p>
+        <p style="font-size:0.92rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
+          Cuando todas las casillas se pongan verdes, desbloquearás tu séptima letra.
         </p>
 
-        <div id="puzzle7-tablero" style="display:grid; grid-template-columns:repeat(${cols}, ${anchoPieza}px); grid-template-rows:repeat(${filas}, ${altoPieza}px); gap:3px; width:fit-content; margin:0 auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a; user-select:none;"></div>
-        <p style="font-size:0.8rem; color:#666; margin-top:8px; margin-bottom:0;">Toca una pieza y luego otra para intercambiarlas de lugar</p>
+        <div id="cruci7-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:380px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
+
+        <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.84rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
+          <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Horizontales:</p>
+          <ul style="margin:0 0 10px 0; padding-left:18px;">
+            <li><strong>1.</strong> Película que me recomendaste demasiado y que hasta el día de hoy nunca vi. (8 letras)</li>
+            <li><strong>3.</strong> El mes en el que me confesaste que yo te gustaba. (5 letras)</li>
+            <li><strong>5.</strong> Banda que nos gusta a los dos. (5 letras)</li>
+          </ul>
+          <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Verticales:</p>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>2.</strong> Palabra que usábamos para decir que algo estaba muy abajo o pequeño. (6 letras)</li>
+            <li><strong>4.</strong> El nombre que le ponías a casi todo. (4 letras)</li>
+          </ul>
+        </div>
       </div>
 
-      <div id="puzzle7-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+      <div id="cruci7-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
         <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          <strong>¡Lo armaste perfecto!</strong> Así como encaja cada pieza de esa foto, así encajas tú en mi vida y en mis días.
+          <strong>¡Excelente memoria, mi vida!</strong> Definitivamente nadie más en el mundo podría haber resuelto este crucigrama (y prometo algún día por fin ver 'Obsesión' contigo).
         </p>
         <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
           Aquí tienes tu séptima recompensa del calendario:
@@ -39,66 +73,55 @@ contenidoDias[7] = {
       </div>
     `;
 
-    const tablero = document.getElementById('puzzle7-tablero');
-    const imgTest = new Image();
-    let imagenFinal = urlImagen;
-    imgTest.onerror = () => {
-      imagenFinal = 'https://unsplash.com';
-      dibujar();
-    };
-    imgTest.onload = () => dibujar();
-    imgTest.src = urlImagen;
+    const gridEl = document.getElementById('cruci7-grid');
+    const inputs = new Array();
 
-    function dibujar() {
-      tablero.innerHTML = '';
-      orden.forEach((piezaReal, idxActual) => {
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 11; c++) {
+        const letraCorrecta = mapa[r].charAt(c);
         const celda = document.createElement('div');
-        const fila = Math.floor(piezaReal / cols);
-        const col = piezaReal % cols;
+        celda.style.cssText = 'position:relative; aspect-ratio:1/1;';
 
-        celda.style.width = anchoPieza + 'px';
-        celda.style.height = altoPieza + 'px';
-        celda.style.backgroundImage = `url('${imagenFinal}')`;
-        celda.style.backgroundSize = `${anchoPieza * cols}px ${altoPieza * filas}px`;
-        celda.style.backgroundPosition = `-${col * anchoPieza}px -${fila * altoPieza}px`;
-        celda.style.borderRadius = '2px';
-        celda.style.cursor = resuelto ? 'default' : 'pointer';
-        celda.style.transition = 'transform 0.15s, box-shadow 0.15s';
-
-        if (seleccionada === idxActual && !resuelto) {
-          celda.style.boxShadow = 'inset 0 0 0 3px #e5c158';
-          celda.style.transform = 'scale(0.95)';
-        }
-
-        if (!resuelto) {
-          celda.onclick = () => tocarPieza(idxActual);
-        }
-        tablero.appendChild(celda);
-      });
-    }
-
-    function tocarPieza(idx) {
-      if (seleccionada === -1) {
-        seleccionada = idx;
-        dibujar();
-      } else if (seleccionada === idx) {
-        seleccionada = -1;
-        dibujar();
-      } else {
-        const temp = orden[seleccionada];
-        orden[seleccionada] = orden[idx];
-        orden[idx] = temp;
-        seleccionada = -1;
-
-        if (orden.every((val, i) => val === i)) {
-          resuelto = true;
-          dibujar();
-          const exito = document.getElementById('puzzle7-exito');
-          exito.style.display = 'block';
-          exito.scrollIntoView({ behavior: 'smooth' });
+        if (letraCorrecta === '0') {
+          celda.style.background = '#1c1c1c';
         } else {
-          dibujar();
+          const num = numeros[r + '-' + c];
+          if (num) {
+            const tag = document.createElement('span');
+            tag.innerText = num;
+            tag.style.cssText = 'position:absolute; top:1px; left:2px; font-size:0.55rem; font-weight:700; color:#4f7a0f; pointer-events:none; z-index:2;';
+            celda.appendChild(tag);
+          }
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.maxLength = 1;
+          inp.autocomplete = 'off';
+          inp.dataset.sol = letraCorrecta;
+          inp.style.cssText = 'width:100%; height:100%; border:none; border-radius:2px; background:#f2ece1; color:#1a1a1a; text-align:center; font-family:Montserrat,sans-serif; font-weight:700; font-size:0.95rem; text-transform:uppercase; padding:0; outline:none;';
+
+          inp.oninput = () => {
+            const val = inp.value.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            inp.value = val;
+            if (val === inp.dataset.sol) {
+              inp.style.background = '#4f7a0f';
+              inp.style.color = '#e5c158';
+            } else {
+              inp.style.background = '#f2ece1';
+              inp.style.color = '#1a1a1a';
+            }
+            if (inputs.every(i => i.value === i.dataset.sol)) {
+              inputs.forEach(i => i.readOnly = true);
+              const exito = document.getElementById('cruci7-exito');
+              exito.style.display = 'block';
+              exito.scrollIntoView({ behavior: 'smooth' });
+            }
+          };
+
+          celda.appendChild(inp);
+          inputs.push(inp);
         }
+        gridEl.appendChild(celda);
       }
     }
   }
