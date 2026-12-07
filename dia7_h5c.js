@@ -41,7 +41,14 @@ contenidoDias[7] = {
           Cuando todas las casillas se pongan verdes, desbloquearás tu séptima letra.
         </p>
 
-        <div id="cruci7-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:380px; margin:0 auto 16px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
+        <div id="cruci7-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:380px; margin:0 auto 14px auto; background:#121212; padding:5px; border-radius:6px; border:1px solid #b88b4a;"></div>
+
+        <button id="btn-check7" style="margin-bottom:14px; padding:10px 20px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Cinzel', serif; font-size:0.88rem; cursor:pointer; letter-spacing:1px;">
+          Verificar respuestas
+        </button>
+        <p id="cruci7-aviso" style="display:none; color:#a93226; font-family:'Montserrat', sans-serif; font-size:0.85rem; font-weight:600; margin:0 0 12px 0;">
+          Aún hay casillas vacías o letras por corregir (las correctas se ponen verdes).
+        </p>
 
         <div style="text-align:left; font-family:'Montserrat', sans-serif; font-size:0.84rem; background:#f2ece1; padding:14px; border-radius:6px; border:1px solid #d5cbb8; line-height:1.55;">
           <p style="margin:0 0 6px 0; font-weight:700; color:#4f7a0f;">Horizontales:</p>
@@ -110,12 +117,7 @@ contenidoDias[7] = {
               inp.style.background = '#f2ece1';
               inp.style.color = '#1a1a1a';
             }
-            if (inputs.every(i => i.value === i.dataset.sol)) {
-              inputs.forEach(i => i.readOnly = true);
-              const exito = document.getElementById('cruci7-exito');
-              exito.style.display = 'block';
-              exito.scrollIntoView({ behavior: 'smooth' });
-            }
+            comprobar();
           };
 
           celda.appendChild(inp);
@@ -124,5 +126,24 @@ contenidoDias[7] = {
         gridEl.appendChild(celda);
       }
     }
+
+    function comprobar() {
+      if (inputs.every(i => i.value === i.dataset.sol)) {
+        document.getElementById('cruci7-aviso').style.display = 'none';
+        document.getElementById('btn-check7').style.display = 'none';
+        inputs.forEach(i => i.readOnly = true);
+        const exito = document.getElementById('cruci7-exito');
+        exito.style.display = 'block';
+        exito.scrollIntoView({ behavior: 'smooth' });
+        return true;
+      }
+      return false;
+    }
+
+    document.getElementById('btn-check7').onclick = () => {
+      if (!comprobar()) {
+        document.getElementById('cruci7-aviso').style.display = 'block';
+      }
+    };
   }
 };
