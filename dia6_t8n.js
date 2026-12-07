@@ -30,7 +30,7 @@ contenidoDias[6] = {
           </p>
           <div style="background:rgba(18, 18, 18, 0.45); border:1px solid #e5c158; border-radius:6px; padding:10px; font-family:'Montserrat', sans-serif; font-size:0.88rem;">
             <strong style="color:#e5c158;">📅 Canjeable únicamente:</strong><br>
-            Lunes 7 de diciembre · 10:00 a.m.
+            Lunes 7 de diciembre · 11:00 a.m.
           </div>
         </div>
 
