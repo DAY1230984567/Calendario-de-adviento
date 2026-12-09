@@ -65,9 +65,9 @@ contenidoDias[9] = {
     `;
 
     const mensajes = {
-      1: '<strong>¡Excelente elección, mi amor!</strong> Un clásico eterno, porque lo que siento por ti va más allá del tiempo y de cualquier distancia.',
+      1: '<strong>¡Excelente elección, vida!</strong> Un clásico eterno, porque lo que siento por ti va más allá del tiempo y de cualquier distancia.',
       2: '<strong>¡Sabía que te iba a encantar!</strong> Porque así tal cual eres tú, con tus locuras y tu forma única de ser, es como más te quiero.',
-      3: '<strong>¡Tenía que ser esa!</strong> Porque desde que llegaste a mi vida, todo cambió para bien y me haces sentir agradecida cada día por tenerte.'
+      3: '<strong>¡Tenía que ser esta!</strong> Porque desde que llegaste a mi vida, todo cambió para bien y me haces sentir agradecida cada día por tenerte en mi vida.'
     };
 
     function seleccionarCancion(opcion) {
