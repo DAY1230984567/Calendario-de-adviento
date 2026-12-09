@@ -33,8 +33,9 @@ contenidoDias[9] = {
           </button>
         </div>
 
-        <div id="reproductor9-box" style="display:none; margin:16px 0; background:#121212; padding:8px; border-radius:8px; border:1px solid #b88b4a;">
-          <iframe id="iframe-yt9" width="100%" height="200" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:4px; display:block;"></iframe>
+        <div id="reproductor9-box" style="display:none; margin:16px 0; background:#121212; padding:12px; border-radius:8px; border:1px solid #b88b4a;">
+          <p id="cancion-sonando-txt" style="color:#e5c158; font-family:'Montserrat', sans-serif; font-size:0.82rem; margin:0 0 8px 0;"></p>
+          <audio id="audio-player9" controls style="width:100%; outline:none;"></audio>
         </div>
 
         <div id="dia9-eleccion" style="margin-top:20px; padding-top:16px; border-top:1px dashed #b88b4a;">
@@ -68,19 +69,23 @@ contenidoDias[9] = {
       </div>
     `;
 
-    const videos = {
-      1: 'GP7rbbXsW8M',
-      2: 'fopSgMkWEUk',
-      3: 'HwB2o09Hrxc'
+    const archivos = {
+      1: { src: 'Cancion1.m4a', label: 'Reproduciendo canción 1...' },
+      2: { src: 'Cancion2.m4a', label: 'Reproduciendo canción 2...' },
+      3: { src: 'Cancion3.m4a', label: 'Reproduciendo canción 3...' }
     };
 
     function reproducir(num) {
       const box = document.getElementById('reproductor9-box');
-      const iframe = document.getElementById('iframe-yt9');
-      box.style.display = 'block';
-      iframe.src = 'https://youtube.com' + videos[num] + '?autoplay=1';
+      const player = document.getElementById('audio-player9');
+      const txt = document.getElementById('cancion-sonando-txt');
 
-      [1, 2, 3].forEach(n => {
+      box.style.display = 'block';
+      txt.innerText = archivos[num].label;
+      player.src = archivos[num].src;
+      player.play();
+
+      new Array(1, 2, 3).forEach(n => {
         const b = document.getElementById('play-c' + n);
         b.style.background = n === num ? '#e5c158' : '#f2ece1';
         b.style.color = n === num ? '#121212' : '#1a1a1a';
