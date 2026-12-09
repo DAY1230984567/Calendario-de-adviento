@@ -18,19 +18,23 @@ contenidoDias[9] = {
           Hoy no te traje ningún juego complicado ni acertijo que resolver. Hoy simplemente quiero regalarte tres canciones un poco variadas entre sí, pero que tienen algo en común: <strong>cada vez que suenan, me recuerdan a ti por algún motivo.</strong>
         </p>
         <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:16px;">
-          No te voy a decir cuáles son todavía; toca cada frase para escucharlas en YouTube pensando en mí:
+          Toca cada frase para escucharla aquí mismo pensando en mí:
         </p>
 
-        <div style="display:flex; flex-direction:column; gap:12px; margin:18px 0;">
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style="display:block; padding:14px 16px; background:#f2ece1; color:#1a1a1a; text-decoration:none; border-radius:6px; border:1px solid #b88b4a; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600;">
-            🎵 Una viejita pero que obvio me recuerda a ti
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style="display:block; padding:14px 16px; background:#f2ece1; color:#1a1a1a; text-decoration:none; border-radius:6px; border:1px solid #b88b4a; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600;">
-            🎵 Esta con la que siempre te me vienes a la mente
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style="display:block; padding:14px 16px; background:#f2ece1; color:#1a1a1a; text-decoration:none; border-radius:6px; border:1px solid #b88b4a; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600;">
-            🎵 Una muy tú...
-          </a>
+        <div style="display:flex; flex-direction:column; gap:10px; margin:16px 0;">
+          <button id="play-c1" style="width:100%; padding:13px 16px; background:#f2ece1; color:#1a1a1a; border:1px solid #b88b4a; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600; cursor:pointer; transition:all 0.2s;">
+            🎵 1. Una viejita pero que obvio me recuerda a ti
+          </button>
+          <button id="play-c2" style="width:100%; padding:13px 16px; background:#f2ece1; color:#1a1a1a; border:1px solid #b88b4a; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600; cursor:pointer; transition:all 0.2s;">
+            🎵 2. Esta con la que siempre te me vienes a la mente
+          </button>
+          <button id="play-c3" style="width:100%; padding:13px 16px; background:#f2ece1; color:#1a1a1a; border:1px solid #b88b4a; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.92rem; font-weight:600; cursor:pointer; transition:all 0.2s;">
+            🎵 3. Una muy tú...
+          </button>
+        </div>
+
+        <div id="reproductor9-box" style="display:none; margin:16px 0; background:#121212; padding:8px; border-radius:8px; border:1px solid #b88b4a;">
+          <iframe id="iframe-yt9" width="100%" height="200" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:4px; display:block;"></iframe>
         </div>
 
         <div id="dia9-eleccion" style="margin-top:20px; padding-top:16px; border-top:1px dashed #b88b4a;">
@@ -39,13 +43,13 @@ contenidoDias[9] = {
           </p>
           <div style="display:flex; flex-direction:column; gap:9px;">
             <button id="btn-c1" style="padding:11px 14px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer;">
-              💛 La viejita (Nuestro Juramento)
+              💛 La 1: La viejita
             </button>
             <button id="btn-c2" style="padding:11px 14px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer;">
-              🍋 Con la que te me vienes a la mente (Limón y Sal)
+              🍋 La 2: Con la que te me vienes a la mente
             </button>
             <button id="btn-c3" style="padding:11px 14px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-family:'Montserrat', sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer;">
-              ✨ La que es muy tú (M.A.I)
+              ✨ La 3: La que es muy tú
             </button>
           </div>
         </div>
@@ -64,10 +68,33 @@ contenidoDias[9] = {
       </div>
     `;
 
+    const videos = {
+      1: 'GP7rbbXsW8M',
+      2: 'fopSgMkWEUk',
+      3: 'HwB2o09Hrxc'
+    };
+
+    function reproducir(num) {
+      const box = document.getElementById('reproductor9-box');
+      const iframe = document.getElementById('iframe-yt9');
+      box.style.display = 'block';
+      iframe.src = 'https://youtube.com' + videos[num] + '?autoplay=1';
+
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById('play-c' + n);
+        b.style.background = n === num ? '#e5c158' : '#f2ece1';
+        b.style.color = n === num ? '#121212' : '#1a1a1a';
+      });
+    }
+
+    document.getElementById('play-c1').onclick = () => reproducir(1);
+    document.getElementById('play-c2').onclick = () => reproducir(2);
+    document.getElementById('play-c3').onclick = () => reproducir(3);
+
     const mensajes = {
-      1: '<strong>¡Excelente elección, vida!</strong> Un clásico eterno, porque lo que siento por ti va más allá del tiempo y de cualquier distancia.',
-      2: '<strong>¡Sabía que te iba a encantar!</strong> Porque así tal cual eres tú, con tus locuras y tu forma única de ser, es como más te quiero.',
-      3: '<strong>¡Tenía que ser esta!</strong> Porque desde que llegaste a mi vida, todo cambió para bien y me haces sentir agradecida cada día por tenerte en mi vida.'
+      1: '<strong>¡Excelente elección, mi amor!</strong> "Nuestro Juramento" es un clásico eterno, porque lo que siento por ti va más allá del tiempo y de cualquier distancia.',
+      2: '<strong>¡Sabía que te iba a encantar!</strong> "Limón y Sal" describe justo lo que siento: así tal cual eres tú, con tus locuras y tu forma única de ser, es como más te quiero.',
+      3: '<strong>¡Tenía que ser esa!</strong> "M.A.I" es muy tú porque desde que llegaste a mi vida, todo cambió para bien y me haces sentir agradecida cada día por tenerte.'
     };
 
     function seleccionarCancion(opcion) {
