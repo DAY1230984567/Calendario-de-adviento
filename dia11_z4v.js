@@ -1,19 +1,26 @@
 contenidoDias[11] = {
   titulo: 'Día 11 · El Camino Hacia Ti',
   iniciar: function(cuerpo) {
-    const mapa = new Array(
-      new Array(0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0),
-      new Array(1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0),
-      new Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0),
-      new Array(0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1),
-      new Array(0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0),
-      new Array(0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0),
-      new Array(0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0),
-      new Array(1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0),
-      new Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0),
-      new Array(0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1),
-      new Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2)
-    );
+    const hora = new Date().getHours();
+    let saludo = '¡Buenas noches, mi vida!';
+    if (hora >= 5 && hora < 12) {
+      saludo = '¡Buenos días, mi vida!';
+    } else if (hora >= 12 && hora < 19) {
+      saludo = '¡Buenas tardes, mi vida!';
+    }
+
+    const mapa = [,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+    ];
 
     let posR = 0;
     let posC = 0;
@@ -22,24 +29,27 @@ contenidoDias[11] = {
 
     cuerpo.innerHTML = `
       <div style="background:#fffdf9; padding:20px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <p style="font-size:1.15rem; font-weight:700; color:#4f7a0f; margin-top:0; margin-bottom:10px;">
+          ${saludo}
+        </p>
         <p style="font-size:1.05rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          ¡Buenos días, mi vida! Ya pasamos los primeros 10 días del calendario y hoy quiero proponerte un reto diferente.
+          Ya pasamos los primeros 10 días del calendario y hoy quiero proponerte un reto diferente.
         </p>
         <p style="font-size:0.98rem; color:#4f7a0f; font-weight:600; margin-bottom:14px;">
-          Dicen que todos los caminos llevan a donde queremos estar, pero hoy vas a tener que encontrar el correcto. Guía tu camino desde donde estás tú (<strong>ÉL</strong>) hasta llegar a mí (<strong>YO</strong>) sin chocar con ningún muro.
+          Dicen que todos los caminos llevan a donde queremos estar, pero hoy vas a tener que encontrar el correcto. Guía el camino desde donde estás (<strong>YO</strong>) hasta llegar a mí (<strong>TÚ</strong>) sin chocar con ningún muro.
         </p>
 
         <div id="lab11-grid" style="display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; max-width:350px; margin:0 auto; background:#121212; padding:6px; border-radius:6px; border:1px solid #b88b4a; user-select:none;"></div>
 
-        <div style="display:grid; grid-template-columns:repeat(3, 54px); gap:6px; justify-content:center; margin-top:14px;">
+        <div style="display:grid; grid-template-columns:repeat(3, 56px); gap:8px; justify-content:center; margin-top:16px;">
           <div></div>
-          <button id="btn-up11" style="height:46px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-size:1.2rem; cursor:pointer;">▲</button>
+          <button type="button" id="btn-up11" style="height:48px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:8px; font-size:1.25rem; cursor:pointer;">▲</button>
           <div></div>
-          <button id="btn-left11" style="height:46px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-size:1.2rem; cursor:pointer;">◀</button>
-          <button id="btn-down11" style="height:46px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-size:1.2rem; cursor:pointer;">▼</button>
-          <button id="btn-right11" style="height:46px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:6px; font-size:1.2rem; cursor:pointer;">▶</button>
+          <button type="button" id="btn-left11" style="height:48px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:8px; font-size:1.25rem; cursor:pointer;">◀</button>
+          <button type="button" id="btn-down11" style="height:48px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:8px; font-size:1.25rem; cursor:pointer;">▼</button>
+          <button type="button" id="btn-right11" style="height:48px; background:#4f7a0f; color:#e5c158; border:1px solid #e5c158; border-radius:8px; font-size:1.25rem; cursor:pointer;">▶</button>
         </div>
-        <p style="font-size:0.8rem; color:#666; margin-top:8px; margin-bottom:0;">Usa las flechas para avanzar hasta llegar a <strong>YO</strong></p>
+        <p style="font-size:0.8rem; color:#666; margin-top:8px; margin-bottom:0;">Usa las flechas para avanzar hasta llegar a <strong>TÚ</strong></p>
       </div>
 
       <div id="lab11-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
@@ -71,11 +81,11 @@ contenidoDias[11] = {
             celda.style.background = '#4f7a0f';
             celda.style.color = '#e5c158';
             celda.style.boxShadow = 'inset 0 0 0 1px #e5c158';
-            celda.innerText = 'ÉL';
+            celda.innerText = 'YO';
           } else if (tipo === 2) {
             celda.style.background = '#e5c158';
             celda.style.color = '#121212';
-            celda.innerText = 'YO';
+            celda.innerText = 'TÚ';
           } else if (tipo === 1) {
             celda.style.background = '#1c1c1c';
           } else {
