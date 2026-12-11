@@ -9,18 +9,19 @@ contenidoDias[11] = {
       saludo = '¡Buenas tardes, mi vida!';
     }
 
-    const mapa = [,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
- ,
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
-    ];
+    const mapa = new Array(
+      new Array(0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0),
+      new Array(1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0),
+      new Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0),
+      new Array(0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1),
+      new Array(0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0),
+      new Array(0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0),
+      new Array(0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0),
+      new Array(1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0),
+      new Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0),
+      new Array(0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1),
+      new Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2)
+    );
 
     let posR = 0;
     let posC = 0;
