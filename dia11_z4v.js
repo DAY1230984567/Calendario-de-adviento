@@ -1,4 +1,4 @@
-contenidoDias[11] = {
+contenidoDias[] = {
   titulo: 'Día 11 · El Camino Hacia Ti',
   iniciar: function(cuerpo) {
     const hora = new Date().getHours();
