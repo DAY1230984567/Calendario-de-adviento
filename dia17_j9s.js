@@ -53,7 +53,7 @@ contenidoDias[17] = {
 
       <div id="mision17-exito" style="display:none; margin-top:18px; background:#fffdf9; padding:22px; border-left:3px solid #b88b4a; font-family:'Playfair Display', serif; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
         <p style="font-size:1.1rem; color:#1a1a1a; margin-top:0; line-height:1.6;">
-          <strong>¡Me encantó nuestra casa, mi amor!</strong> Quedó demasiado linda (y me fijé en todos los detallitos que pusiste pensando en mí). Ya quiero que llegue el día en que entremos a jugar juntos y me des el tour en vivo.
+          <strong>¡Me encantó nuestra casa, mi amor!</strong> Quedó demasiado linda (y me fijé en todos los detallitos que pusiste pensando en mí especialmente en el de la TV jsjsjsj).
         </p>
         <p style="font-size:1rem; color:#1a1a1a; margin-bottom:12px;">
           Misión de arquitectura más que aprobada. Aquí tienes tu decimoséptima pieza del misterio:
