@@ -9,7 +9,7 @@ contenidoDias[16] = {
       
       <div style="background:#4f7a0f; color:#e5c158; text-align:center; padding:14px; border-radius:6px; margin:18px 0; border:1px solid #e5c158; font-family:'Cinzel', serif;">
         <span style="font-size:0.95rem; letter-spacing:1px; display:block; color:#f2ece1;">Tu letra de hoy es:</span>
-        <strong style="font-size:2.4rem; letter-spacing:3px;">U</strong>
+        <strong style="font-size:2.4rem; letter-spacing:3px;">M</strong>
       </div>
 
       <p style="margin-bottom:0; text-align:center; font-style:italic;">Y ya, no olvides nunca que te amo muchísimo. ¡Nos vemos mañana en el Día 17!</p>
